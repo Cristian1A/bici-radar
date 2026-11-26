@@ -4,7 +4,7 @@ An Android home-screen widget that shows bike availability at the nearest **Bici
 
 <p>
   <img src="assets/01%20%C2%B7%20Turquoise%20motion/Compact/High.png" alt="Compact widget, Turquoise Motion style" height="160">
-  <img src="assets/01%20%C2%B7%20Turquoise%20motion/Expanded/High.png" alt="Expanded widget, Turquoise Motion style" height="160">
+  <img src="assets/01%20%C2%B7%20Turquoise%20motion/Expanded/High/3%20stations.png" alt="Expanded widget, Turquoise Motion style" height="160">
 </p>
 
 > **Status:** requirements defined, app not started. Design references are early explorations.

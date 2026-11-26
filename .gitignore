@@ -37,3 +37,6 @@ android/app/release/
 
 # Local scratch
 samples/
+
+# Private notes for the user and agents (never pushed)
+.private/
