@@ -1,0 +1,23 @@
+name: bici_radar
+description: Android home-screen widget showing bike availability at the nearest BiciMAD stations.
+publish_to: none
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.10.0
+  flutter: ">=3.38.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  # Official Flutter lint set, used by `flutter analyze`.
+  flutter_lints: ^6.0.0
+  # Pure Dart tests for lib/domain (testing skill): no Flutter binding needed.
+  test: any
+
+flutter:
+  uses-material-design: true
