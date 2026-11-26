@@ -1,0 +1,94 @@
+{
+  "@@locale": "en",
+
+  "appTitle": "BiciRadar",
+  "@appTitle": {"description": "App and widget name. Not translated."},
+
+  "bikes": "{count, plural, =1{bike} other{bikes}}",
+  "@bikes": {
+    "description": "Label next to the available bike count (FR-DSP-01). The number is shown separately.",
+    "placeholders": {"count": {"type": "int"}}
+  },
+
+  "freeDocks": "{count, plural, =1{free dock} other{free docks}}",
+  "@freeDocks": {
+    "description": "Label next to the free dock count (FR-DSP-01). The number is shown separately.",
+    "placeholders": {"count": {"type": "int"}}
+  },
+
+  "refresh": "Refresh",
+  "@refresh": {"description": "Refresh control (FR-DSP-09)."},
+
+  "ageNow": "Now",
+  "@ageNow": {"description": "Data age under 1 minute (FR-DSP-06, D-035)."},
+
+  "ageMinutes": "{minutes} min ago",
+  "@ageMinutes": {
+    "description": "Data age from 1 to 59 minutes (FR-DSP-06, D-035).",
+    "placeholders": {"minutes": {"type": "int"}}
+  },
+
+  "ageHours": "{hours} h ago",
+  "@ageHours": {
+    "description": "Data age of 1 hour or more (FR-DSP-06, D-035).",
+    "placeholders": {"hours": {"type": "int"}}
+  },
+
+  "staleData": "Outdated data",
+  "@staleData": {"description": "Stale data signal, data older than 15 min (FR-DSP-07)."},
+
+  "noConnection": "No connection",
+  "@noConnection": {"description": "Notice when a refresh fails for lack of connectivity (FR-ERR-01)."},
+
+  "serviceUnavailable": "Service unavailable",
+  "@serviceUnavailable": {"description": "Notice when the feed fails, times out or is invalid (FR-ERR-02)."},
+
+  "locationUnavailable": "Couldn't get your location",
+  "@locationUnavailable": {"description": "Notice when no valid location is available (FR-LOC-06)."},
+
+  "noStationsNearby": "No stations nearby",
+  "@noStationsNearby": {"description": "No in-service station within the radius (FR-SEL-08). Not an error."},
+
+  "tapToEnableLocation": "Tap to turn on location",
+  "@tapToEnableLocation": {"description": "Widget state without location permission; the whole widget is a button (FR-PER-03)."},
+
+  "enablePreciseLocation": "Turn on precise location",
+  "@enablePreciseLocation": {"description": "Widget state with only approximate location (FR-PER-04)."},
+
+  "stationUnavailable": "Unavailable",
+  "@stationUnavailable": {"description": "Station row out of service or missing from the feed (FR-DSP-14)."},
+
+  "errorNoData": "Couldn't load stations",
+  "@errorNoData": {"description": "Error state when there was never any data, shown with Refresh (FR-ERR-03). Provisional copy (Q-021)."},
+
+  "dataCredits": "Data: Madrid City Council — BiciMAD, open data",
+  "@dataCredits": {"description": "Data source attribution (NFR-LEG-01, TF-003)."},
+
+  "stationRowDescription": "{name}, {bikes} {bikesLabel}, {docks} {docksLabel}, {distance}. Opens the walking route.",
+  "@stationRowDescription": {
+    "description": "Screen-reader description of a station row (NFR-ACC-02).",
+    "placeholders": {
+      "name": {"type": "String"},
+      "bikes": {"type": "int"},
+      "bikesLabel": {"type": "String"},
+      "docks": {"type": "int"},
+      "docksLabel": {"type": "String"},
+      "distance": {"type": "String"}
+    }
+  },
+
+  "stationRowUnavailableDescription": "{name}, unavailable, {distance}. Opens the walking route.",
+  "@stationRowUnavailableDescription": {
+    "description": "Screen-reader description of an unavailable station row (NFR-ACC-02).",
+    "placeholders": {
+      "name": {"type": "String"},
+      "distance": {"type": "String"}
+    }
+  },
+
+  "openOperatorApp": "Open the {network} app",
+  "@openOperatorApp": {
+    "description": "Screen-reader description of the operator icon (FR-DSP-11, NFR-ACC-02).",
+    "placeholders": {"network": {"type": "String"}}
+  }
+}

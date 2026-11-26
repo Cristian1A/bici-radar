@@ -5,7 +5,7 @@ description: Code structure, layers and dependencies of the BiciRadar Flutter ap
 
 # Architecture
 
-> Status: `lib/domain/` and `lib/data/` exist and are tested. `android/` is generated (application id `io.github.cristian1a.biciradar`, D-042; minSdk 26) with no widget yet. `platform/` and `l10n/` are still to be created.
+> Status: `lib/domain/` and `lib/data/` exist and are tested. `android/` is generated (application id `io.github.cristian1a.biciradar`, D-042; minSdk 26) with no widget yet. `lib/l10n/` holds the ES/EN strings (gen-l10n). `platform/` is still to be created.
 > The widget-refresh and location mechanism is still an open question (`Q-003`): validate it with a prototype before building on it.
 
 ## Layout
@@ -31,7 +31,10 @@ lib/
 │   ├── location.dart         # Geolocator wrapper: precise, 10 s timeout, last-known ≤ 5 min (FR-LOC-*)
 │   ├── refresh_scheduler.dart# WorkManager periodic job (FR-REF-*)
 │   └── widget_bridge.dart    # home_widget: push state to the native widget, receive taps
-└── l10n/                     # ES + EN strings (NFR-I18N-01)
+└── l10n/                     # ES + EN strings (NFR-I18N-01, D-015)
+    ├── app_en.arb, app_es.arb# Source strings; `flutter gen-l10n` writes generated/ (committed)
+    ├── language.dart         # Spanish if the system is Spanish, else English; lookup without BuildContext
+    └── widget_text.dart      # Domain values (age, notice, state, row) → localized text
 android/app/src/main/
 ├── res/layout/               # RemoteViews layouts: compact 2×2, expanded 4×2, per style
 └── kotlin/…/                 # AppWidgetProviders + configuration Activity (FR-CFG-*)

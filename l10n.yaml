@@ -1,0 +1,8 @@
+# gen-l10n: ES/EN strings (NFR-I18N-01, D-015). Run `flutter gen-l10n`.
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+output-dir: lib/l10n/generated
+nullable-getter: false
+format: true
+required-resource-attributes: true

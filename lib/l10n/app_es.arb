@@ -1,0 +1,23 @@
+{
+  "@@locale": "es",
+  "appTitle": "BiciRadar",
+  "bikes": "{count, plural, =1{bici} other{bicis}}",
+  "freeDocks": "{count, plural, =1{anclaje libre} other{anclajes libres}}",
+  "refresh": "Refrescar",
+  "ageNow": "Ahora",
+  "ageMinutes": "hace {minutes} min",
+  "ageHours": "hace {hours} h",
+  "staleData": "Datos antiguos",
+  "noConnection": "Sin conexión",
+  "serviceUnavailable": "Servicio no disponible",
+  "locationUnavailable": "No se pudo obtener la ubicación",
+  "noStationsNearby": "Sin estaciones cercanas",
+  "tapToEnableLocation": "Toca para activar la ubicación",
+  "enablePreciseLocation": "Activa la ubicación precisa",
+  "stationUnavailable": "No disponible",
+  "errorNoData": "No se pudieron cargar las estaciones",
+  "dataCredits": "Datos: Ayuntamiento de Madrid — BiciMAD, datos abiertos",
+  "stationRowDescription": "{name}, {bikes} {bikesLabel}, {docks} {docksLabel}, {distance}. Abre la ruta a pie.",
+  "stationRowUnavailableDescription": "{name}, no disponible, {distance}. Abre la ruta a pie.",
+  "openOperatorApp": "Abrir la app de {network}"
+}

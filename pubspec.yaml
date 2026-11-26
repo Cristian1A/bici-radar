@@ -10,8 +10,13 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  # ES/EN strings with plurals via gen-l10n (NFR-I18N-01).
+  flutter_localizations:
+    sdk: flutter
   # Official Dart team HTTP client for the GBFS feeds; MockClient in tests.
   http: ^1.6.0
+  # Required by gen-l10n; version pinned by flutter_localizations.
+  intl: any
   # Official Material library (flutter.dev); replaces the deprecated
   # package:flutter/material.dart since Flutter 3.47.
   material_ui: ^1.11.1
@@ -25,4 +30,5 @@ dev_dependencies:
   test: any
 
 flutter:
+  generate: true
   uses-material-design: true
