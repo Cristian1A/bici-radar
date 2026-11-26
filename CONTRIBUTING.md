@@ -63,6 +63,7 @@ Opened with the templates in `.github/ISSUE_TEMPLATE/`:
 - **Title**: `[<scope>] <short description>` → `[domain] Traffic light for bike availability`
 - **Feature**: one per user story — story ID (`US-xx`), requirement IDs, acceptance criteria as a checklist, technical notes.
 - **Bug**: steps to reproduce, expected vs. actual, device/Android version/launcher, logs (never with location data).
+- **Task**: work that is not a user story (docs, design, tooling, maintenance) — type, priority, description, a "done when" checklist and related IDs.
 
 **Labels**
 

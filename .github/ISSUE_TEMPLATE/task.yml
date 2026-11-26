@@ -1,0 +1,38 @@
+name: Task
+description: Work that is not a user story (docs, design, tooling, maintenance)
+title: "[scope] "
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options: ["docs", "design", "chore"]
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options: ["Must", "Should", "Later"]
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What needs to be done and why
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Related requirements (FR-*, NFR-*), decisions (D-xxx) or open questions (Q-xxx)
