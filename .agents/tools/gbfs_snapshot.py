@@ -1,7 +1,7 @@
 """Download a GBFS snapshot and save it as test fixtures.
 
 Follows the GBFS discovery file, downloads ``station_information`` and
-``station_status``, optionally keeps only the stations within a radius of a
+``station_status``, keeps the discovery document itself as ``gbfs.json``, optionally keeps only the stations within a radius of a
 point, drops heavy fields (``station_area`` polygons) and writes both feeds
 to an output directory. Prints a JSON summary on stdout.
 
@@ -65,6 +65,15 @@ def trim(info: dict, status: dict, lat: float | None, lon: float | None,
     return new_info, new_status
 
 
+def output_files(discovery: dict, info: dict, status: dict) -> dict[str, dict]:
+    """File name to document for the snapshot directory."""
+    return {
+        "gbfs.json": discovery,
+        "station_information.json": info,
+        "station_status.json": status,
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--discovery", default=BICIMAD_DISCOVERY, help="GBFS discovery URL")
@@ -78,12 +87,13 @@ def main(argv: list[str] | None = None) -> int:
     if (args.lat is None) != (args.lon is None) or (args.radius is not None and args.lat is None):
         parser.error("--lat and --lon go together, and --radius needs both")
 
-    urls = feed_urls(fetch_json(args.discovery), args.lang)
+    discovery = fetch_json(args.discovery)
+    urls = feed_urls(discovery, args.lang)
     info, status = trim(fetch_json(urls["station_information"]),
                         fetch_json(urls["station_status"]), args.lat, args.lon, args.radius)
 
     args.out.mkdir(parents=True, exist_ok=True)
-    for name, doc in (("station_information.json", info), ("station_status.json", status)):
+    for name, doc in output_files(discovery, info, status).items():
         (args.out / name).write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
 
     st = status["data"]["stations"]

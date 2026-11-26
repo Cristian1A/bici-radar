@@ -60,5 +60,13 @@ class TrimTest(unittest.TestCase):
         self.assertIn("station_area", INFO["data"]["stations"][0])
 
 
+class OutputFilesTest(unittest.TestCase):
+    def test_writes_discovery_and_both_feeds(self):
+        files = gbfs.output_files({"data": {}}, INFO, STATUS)
+        self.assertEqual(sorted(files),
+                         ["gbfs.json", "station_information.json", "station_status.json"])
+        self.assertIs(files["station_status.json"], STATUS)
+
+
 if __name__ == "__main__":
     unittest.main()
