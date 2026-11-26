@@ -20,6 +20,9 @@ dependencies:
   # Official Material library (flutter.dev); replaces the deprecated
   # package:flutter/material.dart since Flutter 3.47.
   material_ui: ^1.11.1
+  # Local storage for snapshots and caches (lib/platform/key_value_store.dart).
+  # Async API: no in-memory cache, safe across isolates (background refresh).
+  shared_preferences: ^2.5.6
 
 dev_dependencies:
   flutter_test:
@@ -28,6 +31,8 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   # Pure Dart tests for lib/domain (testing skill): no Flutter binding needed.
   test: any
+  # In-memory shared_preferences backend for tests.
+  shared_preferences_platform_interface: ^2.4.2
 
 flutter:
   generate: true

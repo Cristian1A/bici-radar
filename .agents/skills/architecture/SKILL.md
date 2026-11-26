@@ -5,7 +5,7 @@ description: Code structure, layers and dependencies of the BiciRadar Flutter ap
 
 # Architecture
 
-> Status: `lib/domain/` and `lib/data/` exist and are tested. `android/` is generated (application id `io.github.cristian1a.biciradar`, D-042; minSdk 26) with no widget yet. `lib/l10n/` holds the ES/EN strings (gen-l10n). `platform/` is still to be created.
+> Status: `lib/domain/` and `lib/data/` exist and are tested. `android/` is generated (application id `io.github.cristian1a.biciradar`, D-042; minSdk 26) with no widget yet. `lib/l10n/` holds the ES/EN strings (gen-l10n). `lib/platform/` only has `key_value_store.dart` (shared_preferences); location, scheduling and the widget bridge are pending.
 > The widget-refresh and location mechanism is still an open question (`Q-003`): validate it with a prototype before building on it.
 
 ## Layout
