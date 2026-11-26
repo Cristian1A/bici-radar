@@ -5,7 +5,7 @@ description: Code structure, layers and dependencies of the BiciRadar Flutter ap
 
 # Architecture
 
-> Status: `lib/domain/` exists (pure Dart, tested). `android/` is generated (application id `io.github.cristian1a.biciradar`, D-042; minSdk 26) with no widget yet. `data/`, `platform/` and `l10n/` are still to be created.
+> Status: `lib/domain/` and `lib/data/` exist and are tested. `android/` is generated (application id `io.github.cristian1a.biciradar`, D-042; minSdk 26) with no widget yet. `platform/` and `l10n/` are still to be created.
 > The widget-refresh and location mechanism is still an open question (`Q-003`): validate it with a prototype before building on it.
 
 ## Layout
@@ -20,11 +20,14 @@ lib/
 │   ├── formatting.dart       # name prefix, distance, relative age     (FR-DSP-03/04/06)
 │   ├── widget_state.dart     # S1–S8 state model (srs.md §6)
 │   └── distance.dart         # DistanceCalculator interface + geodesic (NFR-EXT-02)
-├── data/
+├── data/                     # Pure Dart + package:http. No Flutter, no plugins.
 │   ├── network_config.dart   # Network registry: name, GBFS URL, area, operator app (NFR-EXT-01)
-│   ├── gbfs_client.dart      # HTTP + parsing of GBFS 2.3 feeds         (FR-DAT-*)
-│   └── snapshot_store.dart   # Local persistence of snapshot and widget config
+│   ├── gbfs_parser.dart      # GBFS 2.3 JSON → domain types, join by station_id (FR-DAT-01/02)
+│   ├── gbfs_client.dart      # HTTPS GETs, 15 s timeout, failure → notice (FR-ERR-01/02)
+│   ├── snapshot_store.dart   # KeyValueStore interface + JSON for snapshots, info cache, feeds
+│   └── refresh_service.dart  # Manual/automatic refresh, 24 h info cache (FR-DAT-03/04/05, FR-REF-02)
 ├── platform/
+│   ├── key_value_store.dart  # Plugin-backed KeyValueStore for data/snapshot_store.dart
 │   ├── location.dart         # Geolocator wrapper: precise, 10 s timeout, last-known ≤ 5 min (FR-LOC-*)
 │   ├── refresh_scheduler.dart# WorkManager periodic job (FR-REF-*)
 │   └── widget_bridge.dart    # home_widget: push state to the native widget, receive taps

@@ -1,0 +1,2262 @@
+{
+ "last_updated": 1795696911,
+ "ttl": 15,
+ "data": {
+  "stations": [
+   {
+    "station_id": "1406",
+    "num_bikes_available": 8,
+    "num_bikes_disabled": 2,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 16,
+    "num_docks_disabled": 1,
+    "last_reported": 1795696745,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 16
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 8
+     }
+    ]
+   },
+   {
+    "station_id": "1408",
+    "num_bikes_available": 0,
+    "num_bikes_disabled": 0,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 27,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696791,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 27
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 0
+     }
+    ]
+   },
+   {
+    "station_id": "1409",
+    "num_bikes_available": 5,
+    "num_bikes_disabled": 3,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 19,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696822,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 19
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 5
+     }
+    ]
+   },
+   {
+    "station_id": "1410",
+    "num_bikes_available": 1,
+    "num_bikes_disabled": 0,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 17,
+    "num_docks_disabled": 1,
+    "last_reported": 1795696807,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 17
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "station_id": "1411",
+    "num_bikes_available": 2,
+    "num_bikes_disabled": 1,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 1,
+    "num_docks_available": 15,
+    "num_docks_disabled": 1,
+    "last_reported": 1795696813,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 15
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 3,
+      "geofenced_count": 1
+     }
+    ]
+   },
+   {
+    "station_id": "1412",
+    "num_bikes_available": 11,
+    "num_bikes_disabled": 3,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 1,
+    "num_docks_available": 9,
+    "num_docks_disabled": 1,
+    "last_reported": 1795696773,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 9
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 12,
+      "geofenced_count": 1
+     }
+    ]
+   },
+   {
+    "station_id": "1413",
+    "num_bikes_available": 6,
+    "num_bikes_disabled": 4,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 1,
+    "num_docks_available": 14,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696782,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 14
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 7,
+      "geofenced_count": 1
+     }
+    ]
+   },
+   {
+    "station_id": "1414",
+    "num_bikes_available": 14,
+    "num_bikes_disabled": 2,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 1,
+    "num_docks_available": 7,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696786,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 7
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 15,
+      "geofenced_count": 1
+     }
+    ]
+   },
+   {
+    "station_id": "1415",
+    "num_bikes_available": 1,
+    "num_bikes_disabled": 1,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 21,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696883,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 21
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "station_id": "1416",
+    "num_bikes_available": 8,
+    "num_bikes_disabled": 5,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 14,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696753,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 14
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 8
+     }
+    ]
+   },
+   {
+    "station_id": "1417",
+    "num_bikes_available": 8,
+    "num_bikes_disabled": 0,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 4,
+    "num_docks_available": 15,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696902,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 15
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 12,
+      "geofenced_count": 4
+     }
+    ]
+   },
+   {
+    "station_id": "1418",
+    "num_bikes_available": 4,
+    "num_bikes_disabled": 0,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 23,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696736,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 23
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 4
+     }
+    ]
+   },
+   {
+    "station_id": "1419",
+    "num_bikes_available": 3,
+    "num_bikes_disabled": 3,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 13,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696889,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 13
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 3
+     }
+    ]
+   },
+   {
+    "station_id": "1420",
+    "num_bikes_available": 6,
+    "num_bikes_disabled": 4,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 8,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696772,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 8
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 6
+     }
+    ]
+   },
+   {
+    "station_id": "1421",
+    "num_bikes_available": 2,
+    "num_bikes_disabled": 1,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 16,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696749,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 16
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 2
+     }
+    ]
+   },
+   {
+    "station_id": "1422",
+    "num_bikes_available": 16,
+    "num_bikes_disabled": 3,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 5,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696838,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 5
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 16
+     }
+    ]
+   },
+   {
+    "station_id": "1423",
+    "num_bikes_available": 8,
+    "num_bikes_disabled": 1,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 19,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696750,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 19
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 8
+     }
+    ]
+   },
+   {
+    "station_id": "1424",
+    "num_bikes_available": 14,
+    "num_bikes_disabled": 2,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 7,
+    "num_docks_available": 11,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696861,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 11
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 21,
+      "geofenced_count": 7
+     }
+    ]
+   },
+   {
+    "station_id": "1426",
+    "num_bikes_available": 6,
+    "num_bikes_disabled": 4,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 12,
+    "num_docks_disabled": 2,
+    "last_reported": 1795696807,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 12
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 6
+     }
+    ]
+   },
+   {
+    "station_id": "1427",
+    "num_bikes_available": 6,
+    "num_bikes_disabled": 3,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 6,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696760,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 6
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 6
+     }
+    ]
+   },
+   {
+    "station_id": "1428",
+    "num_bikes_available": 0,
+    "num_bikes_disabled": 0,
+    "is_charging_station": true,
+    "status": "NOT_IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 24,
+    "num_docks_disabled": 0,
+    "last_reported": 1795159791,
+    "is_installed": true,
+    "is_renting": false,
+    "is_returning": false,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 24
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 0
+     }
+    ]
+   },
+   {
+    "station_id": "1429",
+    "num_bikes_available": 0,
+    "num_bikes_disabled": 0,
+    "is_charging_station": true,
+    "status": "NOT_IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 24,
+    "num_docks_disabled": 0,
+    "last_reported": 1795160617,
+    "is_installed": true,
+    "is_renting": false,
+    "is_returning": false,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 24
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 0
+     }
+    ]
+   },
+   {
+    "station_id": "1430",
+    "num_bikes_available": 12,
+    "num_bikes_disabled": 4,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 5,
+    "num_docks_available": 11,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696822,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 11
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 16,
+      "geofenced_count": 4
+     }
+    ]
+   },
+   {
+    "station_id": "1431",
+    "num_bikes_available": 7,
+    "num_bikes_disabled": 11,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 8,
+    "num_docks_disabled": 1,
+    "last_reported": 1795696834,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 8
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 7
+     }
+    ]
+   },
+   {
+    "station_id": "1433",
+    "num_bikes_available": 10,
+    "num_bikes_disabled": 1,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 11,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696745,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 11
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 10
+     }
+    ]
+   },
+   {
+    "station_id": "1434",
+    "num_bikes_available": 1,
+    "num_bikes_disabled": 1,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 16,
+    "num_docks_disabled": 1,
+    "last_reported": 1795696815,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 16
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "station_id": "1435",
+    "num_bikes_available": 0,
+    "num_bikes_disabled": 0,
+    "is_charging_station": true,
+    "status": "NOT_IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 27,
+    "num_docks_disabled": 0,
+    "last_reported": 1795158494,
+    "is_installed": true,
+    "is_renting": false,
+    "is_returning": false,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 27
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 0
+     }
+    ]
+   },
+   {
+    "station_id": "1436",
+    "num_bikes_available": 0,
+    "num_bikes_disabled": 0,
+    "is_charging_station": true,
+    "status": "NOT_IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 23,
+    "num_docks_disabled": 0,
+    "last_reported": 1795683207,
+    "is_installed": true,
+    "is_renting": false,
+    "is_returning": false,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 23
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 0
+     }
+    ]
+   },
+   {
+    "station_id": "1437",
+    "num_bikes_available": 0,
+    "num_bikes_disabled": 0,
+    "is_charging_station": true,
+    "status": "NOT_IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 22,
+    "num_docks_disabled": 1,
+    "last_reported": 1795163773,
+    "is_installed": true,
+    "is_renting": false,
+    "is_returning": false,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 22
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 0
+     }
+    ]
+   },
+   {
+    "station_id": "1439",
+    "num_bikes_available": 3,
+    "num_bikes_disabled": 0,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 20,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696757,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 20
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 3
+     }
+    ]
+   },
+   {
+    "station_id": "1440",
+    "num_bikes_available": 1,
+    "num_bikes_disabled": 3,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 15,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696781,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 15
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "station_id": "1441",
+    "num_bikes_available": 2,
+    "num_bikes_disabled": 0,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 21,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696902,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 21
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 2
+     }
+    ]
+   },
+   {
+    "station_id": "1442",
+    "num_bikes_available": 1,
+    "num_bikes_disabled": 0,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 26,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696890,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 26
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "station_id": "1443",
+    "num_bikes_available": 2,
+    "num_bikes_disabled": 3,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 25,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696741,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 25
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 2
+     }
+    ]
+   },
+   {
+    "station_id": "1444",
+    "num_bikes_available": 0,
+    "num_bikes_disabled": 0,
+    "is_charging_station": false,
+    "status": "NOT_IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 23,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696770,
+    "is_installed": true,
+    "is_renting": false,
+    "is_returning": false,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 23
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 0
+     }
+    ]
+   },
+   {
+    "station_id": "1445",
+    "num_bikes_available": 0,
+    "num_bikes_disabled": 3,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 15,
+    "num_docks_disabled": 1,
+    "last_reported": 1795696840,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 15
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 0
+     }
+    ]
+   },
+   {
+    "station_id": "1446",
+    "num_bikes_available": 4,
+    "num_bikes_disabled": 1,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 22,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696794,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 22
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 4
+     }
+    ]
+   },
+   {
+    "station_id": "1447",
+    "num_bikes_available": 2,
+    "num_bikes_disabled": 1,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 15,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696821,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 15
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 2
+     }
+    ]
+   },
+   {
+    "station_id": "1448",
+    "num_bikes_available": 2,
+    "num_bikes_disabled": 3,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 1,
+    "num_docks_available": 14,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696816,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 14
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 3,
+      "geofenced_count": 1
+     }
+    ]
+   },
+   {
+    "station_id": "1449",
+    "num_bikes_available": 3,
+    "num_bikes_disabled": 2,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 13,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696894,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 13
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 3
+     }
+    ]
+   },
+   {
+    "station_id": "1450",
+    "num_bikes_available": 5,
+    "num_bikes_disabled": 2,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 20,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696751,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 20
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 5
+     }
+    ]
+   },
+   {
+    "station_id": "1451",
+    "num_bikes_available": 6,
+    "num_bikes_disabled": 0,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 18,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696910,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 18
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 6
+     }
+    ]
+   },
+   {
+    "station_id": "1452",
+    "num_bikes_available": 4,
+    "num_bikes_disabled": 1,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 18,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696776,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 18
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 4
+     }
+    ]
+   },
+   {
+    "station_id": "1453",
+    "num_bikes_available": 2,
+    "num_bikes_disabled": 1,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 24,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696750,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 24
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 2
+     }
+    ]
+   },
+   {
+    "station_id": "1454",
+    "num_bikes_available": 9,
+    "num_bikes_disabled": 1,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 1,
+    "num_docks_available": 13,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696818,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 13
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 10,
+      "geofenced_count": 1
+     }
+    ]
+   },
+   {
+    "station_id": "1455",
+    "num_bikes_available": 2,
+    "num_bikes_disabled": 0,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 25,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696737,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 25
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 2
+     }
+    ]
+   },
+   {
+    "station_id": "1456",
+    "num_bikes_available": 0,
+    "num_bikes_disabled": 0,
+    "is_charging_station": true,
+    "status": "NOT_IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 15,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696884,
+    "is_installed": true,
+    "is_renting": false,
+    "is_returning": false,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 15
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 0
+     }
+    ]
+   },
+   {
+    "station_id": "1457",
+    "num_bikes_available": 6,
+    "num_bikes_disabled": 4,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 13,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696783,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 13
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 6
+     }
+    ]
+   },
+   {
+    "station_id": "1458",
+    "num_bikes_available": 0,
+    "num_bikes_disabled": 2,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 17,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696771,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 17
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 0
+     }
+    ]
+   },
+   {
+    "station_id": "1459",
+    "num_bikes_available": 2,
+    "num_bikes_disabled": 1,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 21,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696767,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 21
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 2
+     }
+    ]
+   },
+   {
+    "station_id": "1460",
+    "num_bikes_available": 0,
+    "num_bikes_disabled": 0,
+    "is_charging_station": false,
+    "status": "NOT_IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 24,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696754,
+    "is_installed": true,
+    "is_renting": false,
+    "is_returning": false,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 24
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 0
+     }
+    ]
+   },
+   {
+    "station_id": "1462",
+    "num_bikes_available": 1,
+    "num_bikes_disabled": 2,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 24,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696837,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 24
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 1
+     }
+    ]
+   },
+   {
+    "station_id": "1463",
+    "num_bikes_available": 3,
+    "num_bikes_disabled": 3,
+    "is_charging_station": false,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 13,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696809,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 13
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 3
+     }
+    ]
+   },
+   {
+    "station_id": "1464",
+    "num_bikes_available": 19,
+    "num_bikes_disabled": 2,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 1,
+    "num_docks_available": 2,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696808,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 2
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 20,
+      "geofenced_count": 1
+     }
+    ]
+   },
+   {
+    "station_id": "1468",
+    "num_bikes_available": 9,
+    "num_bikes_disabled": 1,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 1,
+    "num_docks_available": 12,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696785,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 12
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 10,
+      "geofenced_count": 1
+     }
+    ]
+   },
+   {
+    "station_id": "1469",
+    "num_bikes_available": 2,
+    "num_bikes_disabled": 1,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 20,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696731,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 20
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 2
+     }
+    ]
+   },
+   {
+    "station_id": "1470",
+    "num_bikes_available": 11,
+    "num_bikes_disabled": 1,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 8,
+    "num_docks_available": 7,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696733,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 7
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 18,
+      "geofenced_count": 7
+     }
+    ]
+   },
+   {
+    "station_id": "1471",
+    "num_bikes_available": 24,
+    "num_bikes_disabled": 1,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 8,
+    "num_docks_available": 2,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696789,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 2
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 31,
+      "geofenced_count": 7
+     }
+    ]
+   },
+   {
+    "station_id": "1484",
+    "num_bikes_available": 8,
+    "num_bikes_disabled": 5,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 10,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696774,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 10
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 8
+     }
+    ]
+   },
+   {
+    "station_id": "1489",
+    "num_bikes_available": 15,
+    "num_bikes_disabled": 1,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 8,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696762,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 8
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 15
+     }
+    ]
+   },
+   {
+    "station_id": "1497",
+    "num_bikes_available": 16,
+    "num_bikes_disabled": 2,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 1,
+    "num_docks_available": 3,
+    "num_docks_disabled": 1,
+    "last_reported": 1795696777,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 3
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 17,
+      "geofenced_count": 1
+     }
+    ]
+   },
+   {
+    "station_id": "1511",
+    "num_bikes_available": 14,
+    "num_bikes_disabled": 5,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 9,
+    "num_docks_available": 4,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696819,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 4
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 23,
+      "geofenced_count": 9
+     }
+    ]
+   },
+   {
+    "station_id": "1520",
+    "num_bikes_available": 3,
+    "num_bikes_disabled": 1,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 19,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696839,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 19
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 3
+     }
+    ]
+   },
+   {
+    "station_id": "1521",
+    "num_bikes_available": 2,
+    "num_bikes_disabled": 2,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 1,
+    "num_docks_available": 13,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696911,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 13
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 2
+     }
+    ]
+   },
+   {
+    "station_id": "1522",
+    "num_bikes_available": 10,
+    "num_bikes_disabled": 1,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 7,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696758,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 7
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 10
+     }
+    ]
+   },
+   {
+    "station_id": "1569",
+    "num_bikes_available": 15,
+    "num_bikes_disabled": 1,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 3,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696808,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 3
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 15
+     }
+    ]
+   },
+   {
+    "station_id": "1572",
+    "num_bikes_available": 5,
+    "num_bikes_disabled": 2,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 18,
+    "num_docks_disabled": 1,
+    "last_reported": 1795696794,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 18
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 5
+     }
+    ]
+   },
+   {
+    "station_id": "1573",
+    "num_bikes_available": 9,
+    "num_bikes_disabled": 3,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 3,
+    "num_docks_available": 15,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696766,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 15
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 12,
+      "geofenced_count": 3
+     }
+    ]
+   },
+   {
+    "station_id": "1616",
+    "num_bikes_available": 0,
+    "num_bikes_disabled": 0,
+    "is_charging_station": true,
+    "status": "NOT_IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 27,
+    "num_docks_disabled": 0,
+    "last_reported": 1795685068,
+    "is_installed": true,
+    "is_renting": false,
+    "is_returning": false,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 27
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 0
+     }
+    ]
+   },
+   {
+    "station_id": "1617",
+    "num_bikes_available": 0,
+    "num_bikes_disabled": 0,
+    "is_charging_station": true,
+    "status": "NOT_IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 23,
+    "num_docks_disabled": 0,
+    "last_reported": 1795686666,
+    "is_installed": true,
+    "is_renting": false,
+    "is_returning": false,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 23
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 0
+     }
+    ]
+   },
+   {
+    "station_id": "2307",
+    "num_bikes_available": 0,
+    "num_bikes_disabled": 0,
+    "is_charging_station": true,
+    "status": "NOT_IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 23,
+    "num_docks_disabled": 0,
+    "last_reported": 1795162005,
+    "is_installed": true,
+    "is_renting": false,
+    "is_returning": false,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 23
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 0
+     }
+    ]
+   },
+   {
+    "station_id": "2308",
+    "num_bikes_available": 4,
+    "num_bikes_disabled": 0,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 19,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696740,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 19
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 4
+     }
+    ]
+   },
+   {
+    "station_id": "2321",
+    "num_bikes_available": 18,
+    "num_bikes_disabled": 2,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 2,
+    "num_docks_available": 3,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696765,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 3
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 20,
+      "geofenced_count": 2
+     }
+    ]
+   },
+   {
+    "station_id": "2331",
+    "num_bikes_available": 19,
+    "num_bikes_disabled": 1,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 5,
+    "num_docks_available": 3,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696787,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 3
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 24,
+      "geofenced_count": 5
+     }
+    ]
+   },
+   {
+    "station_id": "2403",
+    "num_bikes_available": 4,
+    "num_bikes_disabled": 1,
+    "is_charging_station": false,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 0,
+    "num_docks_available": 7,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696822,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 7
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 4
+     }
+    ]
+   },
+   {
+    "station_id": "2406",
+    "num_bikes_available": 11,
+    "num_bikes_disabled": 0,
+    "is_charging_station": true,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 1,
+    "num_docks_available": 1,
+    "num_docks_disabled": 0,
+    "last_reported": 1795696837,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 1
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 12,
+      "geofenced_count": 1
+     }
+    ]
+   },
+   {
+    "station_id": "2477",
+    "num_bikes_available": 0,
+    "num_bikes_disabled": 0,
+    "is_charging_station": false,
+    "status": "IN_SERVICE",
+    "traffic": null,
+    "num_bikes_overflow": 3,
+    "num_docks_available": 0,
+    "num_docks_disabled": 0,
+    "last_reported": 0,
+    "is_installed": true,
+    "is_renting": true,
+    "is_returning": true,
+    "vehicle_docks_available": [
+     {
+      "vehicle_type_ids": [
+       "EFIT"
+      ],
+      "count": 0
+     }
+    ],
+    "vehicle_types_available": [
+     {
+      "vehicle_type_id": "EFIT",
+      "count": 3,
+      "geofenced_count": 3
+     }
+    ]
+   }
+  ]
+ },
+ "version": "2.3"
+}

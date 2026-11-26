@@ -1,0 +1,2237 @@
+{
+ "last_updated": 1795696905,
+ "ttl": 10,
+ "data": {
+  "stations": [
+   {
+    "station_id": "1406",
+    "external_id": "bd1293eb-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "2 - Metro Callao",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4204,
+    "lon": -3.7056899999999997,
+    "altitude": 0.0,
+    "address": "Calle Miguel Moya, 1",
+    "capacity": 47,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "2",
+    "short_name": "2",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1408",
+    "external_id": "bd129aea-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "4 - Malasaña",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4286259,
+    "lon": -3.7025,
+    "altitude": 0.0,
+    "address": "Calle Manuela Malasaña, 3",
+    "capacity": 47,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "4",
+    "short_name": "4",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1409",
+    "external_id": "bd129df3-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "5 - Fuencarral",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4285212,
+    "lon": -3.7021354,
+    "altitude": 0.0,
+    "address": "Calle Fuencarral, 106",
+    "capacity": 47,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "5",
+    "short_name": "5",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1410",
+    "external_id": "bd12a0f1-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "6 - Colegio de Arquitectos",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.423178,
+    "lon": -3.699023,
+    "altitude": 0.0,
+    "address": "Calle de Hortaleza, 53",
+    "capacity": 39,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "6",
+    "short_name": "6",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1411",
+    "external_id": "bd12a418-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "7 - Hortaleza, 75",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4251906,
+    "lon": -3.6977715000000004,
+    "altitude": 0.0,
+    "address": "Calle Hortaleza, 75",
+    "capacity": 39,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "7",
+    "short_name": "7",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1412",
+    "external_id": "bd12a7be-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "8 - Metro Alonso Martínez",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4278682,
+    "lon": -3.6954403000000005,
+    "altitude": 0.0,
+    "address": "Plaza de Alonso Martínez, 6",
+    "capacity": 64,
+    "is_charging_station": true,
+    "geofenced_capacity": 40,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "8",
+    "short_name": "8",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1413",
+    "external_id": "bd12aad7-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "9 - Plaza de San Miguel",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4156057,
+    "lon": -3.7095084,
+    "altitude": 0.0,
+    "address": "Plaza de San Miguel, 10",
+    "capacity": 44,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "9",
+    "short_name": "9",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1414",
+    "external_id": "bd12adbb-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "10 - Marqués de la Ensenada",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.425403,
+    "lon": -3.6921040000000005,
+    "altitude": 0.0,
+    "address": "Calle Marqués de la Ensenada (junto a edificio Centro Colón)",
+    "capacity": 43,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "10",
+    "short_name": "10",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1415",
+    "external_id": "bd12b07a-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "11 - Plaza del Dos de Mayo",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.427,
+    "lon": -3.7036,
+    "altitude": 0.0,
+    "address": "Calle San Andrés, 18 - 20",
+    "capacity": 43,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "11",
+    "short_name": "11",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1416",
+    "external_id": "bd12b357-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "12 - San Hermenegildo",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4284667,
+    "lon": -3.7061405999999995,
+    "altitude": 0.0,
+    "address": "Calle San Bernardo, 85 - 87",
+    "capacity": 47,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "12",
+    "short_name": "12",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1417",
+    "external_id": "bd12b64c-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "13 - Conde Duque",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4273,
+    "lon": -3.7104999999999997,
+    "altitude": 0.0,
+    "address": "Calle Conde Duque, 22",
+    "capacity": 43,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "13",
+    "short_name": "13",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1418",
+    "external_id": "bd12b90f-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "14 - Ventura Rodríguez",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4260425,
+    "lon": -3.7133069,
+    "altitude": 0.0,
+    "address": "Ventura Rodríguez, 3",
+    "capacity": 47,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "14",
+    "short_name": "14",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1419",
+    "external_id": "bd12bbd8-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "15 - Norte",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4262383,
+    "lon": -3.7074453,
+    "altitude": 0.0,
+    "address": "Calle del Norte, 10",
+    "capacity": 39,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "15",
+    "short_name": "15",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1420",
+    "external_id": "bd12be91-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "16 - San Bernardo - La Luna",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4229374,
+    "lon": -3.7074808485065,
+    "altitude": 0.0,
+    "address": "Calle San Bernardo, 22",
+    "capacity": 39,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "16",
+    "short_name": "16",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1421",
+    "external_id": "bd12c10c-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "17 - Plaza de Carlos Cambronero",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4228028680601,
+    "lon": -3.7050511289749055,
+    "altitude": 0.0,
+    "address": "Calle de la Madera, 10",
+    "capacity": 39,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "17",
+    "short_name": "17",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1422",
+    "external_id": "bd12c370-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "18 - Plaza de Pedro Zerolo",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4209251,
+    "lon": -3.6996776,
+    "altitude": 0.0,
+    "address": "Plaza de Pedro Zerolo, 20",
+    "capacity": 64,
+    "is_charging_station": true,
+    "geofenced_capacity": 40,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "18",
+    "short_name": "18",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1423",
+    "external_id": "bd12c5e5-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "19 - Prim",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4218616,
+    "lon": -3.6954982999999997,
+    "altitude": 0.0,
+    "address": "Calle Prim, 4",
+    "capacity": 48,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "19",
+    "short_name": "19",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1424",
+    "external_id": "bd12c864-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "20 - Banco de España",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4188076,
+    "lon": -3.6952465,
+    "altitude": 0.0,
+    "address": "Calle Alcalá, 48",
+    "capacity": 47,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "20",
+    "short_name": "20",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1426",
+    "external_id": "bd12cd54-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "23 - Santo Domingo",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4202595,
+    "lon": -3.708249,
+    "altitude": 0.0,
+    "address": "Plaza de Santo Domingo, 1",
+    "capacity": 44,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "23",
+    "short_name": "23",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1427",
+    "external_id": "bd12cfd3-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "24 - Palacio de Oriente",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.417343,
+    "lon": -3.710864,
+    "altitude": 0.0,
+    "address": "Calle Santa Clara, 8",
+    "capacity": 35,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "24",
+    "short_name": "24",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1428",
+    "external_id": "bd12d301-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "25A - Plaza de Celenque A",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4173703,
+    "lon": -3.7057791,
+    "altitude": 0.0,
+    "address": "Plaza de Celenque, 1",
+    "capacity": 24,
+    "is_charging_station": true,
+    "geofenced_capacity": 0,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "25A",
+    "short_name": "25A",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1429",
+    "external_id": "bd12d5ea-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "25B - Plaza de Celenque B",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4173687,
+    "lon": -3.7058976,
+    "altitude": 0.0,
+    "address": "Plaza de Celenque, 1",
+    "capacity": 24,
+    "is_charging_station": true,
+    "geofenced_capacity": 0,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "25B",
+    "short_name": "25B",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1430",
+    "external_id": "bd12d868-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "26 - Plaza de las Salesas",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4239,
+    "lon": -3.6945,
+    "altitude": 0.0,
+    "address": "Plaza de las Salesas, 2",
+    "capacity": 47,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "26",
+    "short_name": "26",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1431",
+    "external_id": "bd12db21-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "27 - Huertas",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4133,
+    "lon": -3.6957000000000004,
+    "altitude": 0.0,
+    "address": "Calle Jesús, 6",
+    "capacity": 47,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "27",
+    "short_name": "27",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1433",
+    "external_id": "bd12e16a-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "29 - Marqués de Cubas",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4163838,
+    "lon": -3.6957434000000005,
+    "altitude": 0.0,
+    "address": "Calle del Marqués de Cubas, 25",
+    "capacity": 43,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "29",
+    "short_name": "29",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1434",
+    "external_id": "bd12e502-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "30 - Plaza de la Encarnación",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.419622,
+    "lon": -3.710967,
+    "altitude": 0.0,
+    "address": "Plaza de la Encarnación, 3",
+    "capacity": 39,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "30",
+    "short_name": "30",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1435",
+    "external_id": "bd12e836-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "31 - Mayor",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.416346,
+    "lon": -3.7065869999999994,
+    "altitude": 0.0,
+    "address": "Calle Mayor, 16",
+    "capacity": 27,
+    "is_charging_station": true,
+    "geofenced_capacity": 0,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "31",
+    "short_name": "31",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1436",
+    "external_id": "bd12eb14-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "32 - Plaza de la Provincia",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.41466783910054,
+    "lon": -3.7066362890417137,
+    "altitude": 0.0,
+    "address": "Calle Imperial, 3",
+    "capacity": 23,
+    "is_charging_station": true,
+    "geofenced_capacity": 0,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "32",
+    "short_name": "32",
+    "nearby_distance": 1.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1437",
+    "external_id": "bd12edad-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "33 - Puerta del Sol",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4165363,
+    "lon": -3.7032264,
+    "altitude": 0.0,
+    "address": "Calle Carretas, 3",
+    "capacity": 23,
+    "is_charging_station": true,
+    "geofenced_capacity": 0,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "33",
+    "short_name": "33",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1439",
+    "external_id": "bd12f284-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "35 - Doctor Letamendi, 3",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.41369072326586,
+    "lon": -3.710062961307532,
+    "altitude": 0.0,
+    "address": "Calle del Doctor Letamendi, 3",
+    "capacity": 43,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "35",
+    "short_name": "35",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1440",
+    "external_id": "bd12f4ee-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "36 - Plaza Ramales",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.416876,
+    "lon": -3.7121509999999995,
+    "altitude": 0.0,
+    "address": "Calle de Noblejas, 1",
+    "capacity": 39,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "36",
+    "short_name": "36",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1441",
+    "external_id": "bd12f76b-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "37 - Calatrava, 38",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.41022,
+    "lon": -3.7134820000000004,
+    "altitude": 0.0,
+    "address": "Calle de Calatrava, 38",
+    "capacity": 43,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "37",
+    "short_name": "37",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1442",
+    "external_id": "bd12f9e2-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "38 - Plaza de los Carros",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4113586,
+    "lon": -3.7115898000000005,
+    "altitude": 0.0,
+    "address": "Carrera de San Francisco, frente al número 2",
+    "capacity": 47,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "38",
+    "short_name": "38",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1443",
+    "external_id": "bd12fc68-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "39 - Plaza de la Cebada",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4112744,
+    "lon": -3.7088337,
+    "altitude": 0.0,
+    "address": "Plaza de la Cebada, 3",
+    "capacity": 51,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "39",
+    "short_name": "39",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1444",
+    "external_id": "bd12ff74-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "40 - Conde de Romanones",
+    "physical_configuration": "REGULAR",
+    "lat": 40.413148899341536,
+    "lon": -3.704953887500373,
+    "altitude": 0.0,
+    "address": "Calle Conde de Romanones, 10",
+    "capacity": 23,
+    "is_charging_station": false,
+    "geofenced_capacity": 0,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Solares"
+    ],
+    "obcn": "40",
+    "short_name": "40",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1445",
+    "external_id": "bd1308de-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "41 - Metro Antón Martín",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4122047,
+    "lon": -3.6991147000000004,
+    "altitude": 0.0,
+    "address": "Calle Atocha, 56",
+    "capacity": 39,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "41",
+    "short_name": "41",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1446",
+    "external_id": "bd130b8e-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "42 - Santa Isabel",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4108488,
+    "lon": -3.6982922,
+    "altitude": 0.0,
+    "address": "Calle Santa Isabel, 32",
+    "capacity": 47,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "42",
+    "short_name": "42",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1447",
+    "external_id": "bd130df1-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "43 - Jesús y María",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4100387,
+    "lon": -3.7024709999999996,
+    "altitude": 0.0,
+    "address": "Calle Jesús y María, 38 ",
+    "capacity": 38,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "43",
+    "short_name": "43",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1448",
+    "external_id": "bd131058-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "44 - Plaza de Nelson Mandela",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.40979071254635,
+    "lon": -3.7038640533106597,
+    "altitude": 0.0,
+    "address": "Plaza Nelson Mandela, 44 ",
+    "capacity": 39,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "44",
+    "short_name": "44",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1449",
+    "external_id": "bd1312d2-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "45 - Metro Puerta de Toledo",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4068659,
+    "lon": -3.7111033999999994,
+    "altitude": 0.0,
+    "address": "Puerta de Toledo, 1",
+    "capacity": 39,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "45",
+    "short_name": "45",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1450",
+    "external_id": "bd131fd3-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "46 - Ribera de Curtidores",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4053153,
+    "lon": -3.7071258999999994,
+    "altitude": 0.0,
+    "address": "Calle Ribera de Curtidores, 28",
+    "capacity": 47,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "46",
+    "short_name": "46",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1451",
+    "external_id": "bd132280-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "47 - Estación de tren de Embajadores",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4045772,
+    "lon": -3.7027998,
+    "altitude": 0.0,
+    "address": "Glorieta de Embajadores, 7 ",
+    "capacity": 44,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "47",
+    "short_name": "47",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1452",
+    "external_id": "bd13252e-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "48 - Juan Sebastián Elcano",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4040433,
+    "lon": -3.701321,
+    "altitude": 0.0,
+    "address": "Calle Juan Sebastián Elcano,  2",
+    "capacity": 43,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "48",
+    "short_name": "48",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1453",
+    "external_id": "bd132c24-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "49 - Casa Encendida",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4060533,
+    "lon": -3.6992774,
+    "altitude": 0.0,
+    "address": "Ronda de Atocha, 34",
+    "capacity": 47,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "49",
+    "short_name": "49",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1454",
+    "external_id": "bd132eb3-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "50 - Museo Reina Sofía",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4073541,
+    "lon": -3.6960397999999994,
+    "altitude": 0.0,
+    "address": "Calle Argumosa, 30",
+    "capacity": 43,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "50",
+    "short_name": "50",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1455",
+    "external_id": "bd13311a-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "51 - Ronda de Atocha",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.40775564657782,
+    "lon": -3.6934856312828,
+    "altitude": 0.0,
+    "address": "Ronda de Atocha (esquina con Plaza del Emperador Carlos V)",
+    "capacity": 47,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "51",
+    "short_name": "51",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1456",
+    "external_id": "bd133919-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "52 - Plaza de Santa Ana",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4144689,
+    "lon": -3.7008558000000003,
+    "altitude": 0.0,
+    "address": "Plaza de Santa Ana, 10",
+    "capacity": 15,
+    "is_charging_station": true,
+    "geofenced_capacity": 0,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "52",
+    "short_name": "52",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1457",
+    "external_id": "bd133b92-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "53 - Metro Lavapiés",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.40830870823806,
+    "lon": -3.700754126389314,
+    "altitude": 0.0,
+    "address": "Plazuela de Ana Diosdado",
+    "capacity": 44,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "53",
+    "short_name": "53",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1458",
+    "external_id": "bd133dce-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "54 - Metro Tribunal",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.426599101766264,
+    "lon": -3.700392997553259,
+    "altitude": 0.0,
+    "address": "Calle Barceló, 9",
+    "capacity": 39,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "54",
+    "short_name": "54",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1459",
+    "external_id": "bd134587-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "55 - Plaza de San Ildefonso",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4239757,
+    "lon": -3.7020842,
+    "altitude": 0.0,
+    "address": "Plaza de San Ildefonso, 4",
+    "capacity": 44,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "55",
+    "short_name": "55",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1460",
+    "external_id": "bd1348de-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "56 - Plaza del Carmen ",
+    "physical_configuration": "REGULAR",
+    "lat": 40.4190322,
+    "lon": -3.7039032999999995,
+    "altitude": 0.0,
+    "address": "Calle Abada, 2",
+    "capacity": 24,
+    "is_charging_station": false,
+    "geofenced_capacity": 0,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Solares"
+    ],
+    "obcn": "56",
+    "short_name": "56",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1462",
+    "external_id": "bd1353ed-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "58 - Metro Chueca",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4222783,
+    "lon": -3.6978583000000005,
+    "altitude": 0.0,
+    "address": "Calle Augusto Figueroa, 33",
+    "capacity": 47,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "58",
+    "short_name": "58",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1463",
+    "external_id": "bd135bed-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "59 - Plaza de Juan Pujol",
+    "physical_configuration": "REGULAR",
+    "lat": 40.4255495,
+    "lon": -3.7043418,
+    "altitude": 0.0,
+    "address": "Calle Espíritu Santo, 30",
+    "capacity": 39,
+    "is_charging_station": false,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Solares"
+    ],
+    "obcn": "59",
+    "short_name": "59",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1464",
+    "external_id": "bd136277-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "60 - Puerta de Alcalá",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.418852490562614,
+    "lon": -3.689098056552884,
+    "altitude": 0.0,
+    "address": "Calle Valenzuela, 3",
+    "capacity": 44,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "60",
+    "short_name": "60",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1468",
+    "external_id": "bd13831a-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "65 - Parque del Retiro - Calle Antonio Maura",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4167014469994,
+    "lon": -3.6894247979427686,
+    "altitude": 0.0,
+    "address": "Calle Antonio Maura, 13",
+    "capacity": 49,
+    "is_charging_station": true,
+    "geofenced_capacity": 25,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "65",
+    "short_name": "65",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1469",
+    "external_id": "bd1385fb-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "67 - CaixaForum Madrid",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4108472,
+    "lon": -3.693225,
+    "altitude": 0.0,
+    "address": "Calle de Almadén, 38",
+    "capacity": 43,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "67",
+    "short_name": "67",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1470",
+    "external_id": "bd138889-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "68 - Espalter - Ruiz de Alarcón",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4127692,
+    "lon": -3.6913231999999994,
+    "altitude": 0.0,
+    "address": "Calle Espalter, 3",
+    "capacity": 39,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "68",
+    "short_name": "68",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1471",
+    "external_id": "bd138af1-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "69 - Parque del Retiro - Puerta Ángel Caído",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.409808,
+    "lon": -3.688822,
+    "altitude": 0.0,
+    "address": "Avenida de Alfonso XII, 54",
+    "capacity": 47,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "69",
+    "short_name": "69",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1484",
+    "external_id": "bd13cf08-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "81 - Cuesta de Moyano",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.40934261188139,
+    "lon": -3.691833220071059,
+    "altitude": 0.0,
+    "address": "Calle Claudio Moyano, 5",
+    "capacity": 64,
+    "is_charging_station": true,
+    "geofenced_capacity": 40,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "81",
+    "short_name": "81",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1489",
+    "external_id": "bd13dae0-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "86 - Cibeles",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4186516,
+    "lon": -3.6933498,
+    "altitude": 0.0,
+    "address": "Paseo del Prado, 1B ",
+    "capacity": 44,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "86",
+    "short_name": "86",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1497",
+    "external_id": "bd13f1c4-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "94 - Estación de tren de Recoletos",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.42291333909631,
+    "lon": -3.69025922129734,
+    "altitude": 0.0,
+    "address": "Calle Villanueva, 2",
+    "capacity": 43,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "94",
+    "short_name": "94",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1511",
+    "external_id": "bd141618-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "107 - Serrano - Conde de Aranda",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.42156087297841,
+    "lon": -3.6883841104507464,
+    "altitude": 0.0,
+    "address": "Calle Serrano, 8",
+    "capacity": 43,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "107",
+    "short_name": "107",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1520",
+    "external_id": "bd14303b-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "115 - Ferraz - Templo de Debod",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.42531476841791,
+    "lon": -3.7170515055225373,
+    "altitude": 0.0,
+    "address": "Paseo de Pintor Rosales (esquina con Marqués de Cerralbo)",
+    "capacity": 43,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "115",
+    "short_name": "115",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1521",
+    "external_id": "bd1432ca-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "116A - Plaza de España - Martín de los Heros",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4236775,
+    "lon": -3.7130447,
+    "altitude": 0.0,
+    "address": "Plaza de España, 16",
+    "capacity": 38,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "116A",
+    "short_name": "116A",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1522",
+    "external_id": "bd143533-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "116B - Metro Plaza de España",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.423684,
+    "lon": -3.71046,
+    "altitude": 0.0,
+    "address": "Calle de los Reyes, 10",
+    "capacity": 38,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "116B",
+    "short_name": "116B",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1569",
+    "external_id": "bd14e9b2-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "163 - Metro Acacias",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4037586,
+    "lon": -3.7064450000000004,
+    "altitude": 0.0,
+    "address": "Paseo de la Esperanza, 2A ",
+    "capacity": 39,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "163",
+    "short_name": "163",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1572",
+    "external_id": "bd14f09a-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "166 - Viaducto de Segovia",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.41390473235381,
+    "lon": -3.713377023313513,
+    "altitude": 0.0,
+    "address": "Calle Segovia, 26",
+    "capacity": 46,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "166",
+    "short_name": "166",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1573",
+    "external_id": "bd14f2ec-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "167 - Segovia - Ronda de Segovia",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.41374770742206,
+    "lon": -3.7174891703237303,
+    "altitude": 0.0,
+    "address": "Calle Segovia, 45",
+    "capacity": 177,
+    "is_charging_station": true,
+    "geofenced_capacity": 150,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "167",
+    "short_name": "167",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1616",
+    "external_id": "bd1563f2-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "210 - Calle de las Tres Cruces - Gran Vía",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4196518,
+    "lon": -3.7027164000000004,
+    "altitude": 0.0,
+    "address": "Calle de las Tres Cruces, 7",
+    "capacity": 27,
+    "is_charging_station": true,
+    "geofenced_capacity": 0,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "210",
+    "short_name": "210",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1617",
+    "external_id": "bd156655-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "211 - Desengaño - Valverde",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.42059,
+    "lon": -3.70239,
+    "altitude": 0.0,
+    "address": "Calle del Desengaño, 4",
+    "capacity": 23,
+    "is_charging_station": true,
+    "geofenced_capacity": 0,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "211",
+    "short_name": "211",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "2307",
+    "external_id": "bd1e60bb-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "1 - Metro Sol",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.416465,
+    "lon": -3.7054098,
+    "altitude": 0.0,
+    "address": "Calle Mayor , 6",
+    "capacity": 23,
+    "is_charging_station": true,
+    "geofenced_capacity": 0,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "1",
+    "short_name": "1",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "2308",
+    "external_id": "bd1e6660-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "263 - Gran Vía de San Francisco",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.40833880815136,
+    "lon": -3.712793282384579,
+    "altitude": 0.0,
+    "address": "Avenida Gran Vía de San Francisco, 6",
+    "capacity": 43,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "263",
+    "short_name": "263",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "2321",
+    "external_id": "bd1e9cd5-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "283 - Museo Nacional del Prado",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4152082,
+    "lon": -3.6919057,
+    "altitude": 0.0,
+    "address": "Calle Felipe IV, 5 ",
+    "capacity": 43,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "283",
+    "short_name": "283",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "2331",
+    "external_id": "bd1eb7cc-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "279 - Paseo de los Melancólicos, 1",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4104448,
+    "lon": -3.7184815999999996,
+    "altitude": 0.0,
+    "address": "Paseo de los Melancólicos, 1 ",
+    "capacity": 43,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "279",
+    "short_name": "279",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "2403",
+    "external_id": "7d33922e-dae6-11f0-a250-06e8c9cc5ddd",
+    "name": "22 - Jacometrezo",
+    "physical_configuration": "REGULAR",
+    "lat": 40.420172,
+    "lon": -3.706494,
+    "altitude": 0.0,
+    "address": "Calle Jacometrezo, 3",
+    "capacity": 32,
+    "is_charging_station": false,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Solares"
+    ],
+    "obcn": "22",
+    "short_name": "22",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "2406",
+    "external_id": "7d33a27f-dae6-11f0-a250-06e8c9cc5ddd",
+    "name": "633 - HUB Plaza de España 360 (Planta -1)",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.423694217441145,
+    "lon": -3.711716926342124,
+    "altitude": 0.0,
+    "address": "Plaza de España, s/n",
+    "post_code": "28008",
+    "capacity": 32,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "633",
+    "short_name": "633",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "2477",
+    "external_id": "8ac23cca-dd47-4c91-bce0-dc06b90af817",
+    "name": "Parking Recoletos - Estación Virtual",
+    "lat": 40.42047,
+    "lon": -3.692336,
+    "altitude": 0.0,
+    "address": "Parking Recoletos - Estación Virtual",
+    "post_code": "28001",
+    "capacity": 40,
+    "is_charging_station": false,
+    "geofenced_capacity": 40,
+    "is_virtual_station": true,
+    "groups": [
+     "Estaciones Virtuales"
+    ],
+    "obcn": "8012",
+    "short_name": "8012",
+    "nearby_distance": 20.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   }
+  ]
+ },
+ "version": "2.3"
+}

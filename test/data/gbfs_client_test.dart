@@ -1,0 +1,84 @@
+import 'dart:async';
+
+import 'package:bici_radar/data/gbfs_client.dart';
+import 'package:bici_radar/domain/widget_state.dart';
+import 'package:http/http.dart' as http;
+import 'package:test/test.dart';
+
+import 'fake_feed.dart';
+
+Matcher failsWith(RefreshFailure f) =>
+    throwsA(isA<FeedException>().having((e) => e.failure, 'failure', f));
+
+void main() {
+  late FakeFeed feed;
+  setUp(() => feed = FakeFeed());
+
+  test('FR-DAT-01 reads the feeds from the discovery document', () async {
+    final client = feed.client();
+    final feeds = await client.fetchFeeds();
+    final infos = await client.fetchStationInformation(feeds);
+    final statuses = await client.fetchStationStatus(feeds);
+    expect(infos, hasLength(77));
+    expect(statuses, hasLength(77));
+    expect(feed.feedsRequested, [
+      'discovery',
+      'station_information',
+      'station_status',
+    ]);
+  });
+
+  test('decodes accented names as UTF-8', () async {
+    final client = feed.client();
+    final infos = await client.fetchStationInformation(
+      await client.fetchFeeds(),
+    );
+    expect(infos.map((i) => i.name), contains('4 - Malasaña'));
+  });
+
+  test('AC-15.1 a connection error is "No connection"', () async {
+    feed.failWith = (_) => throw http.ClientException('Failed host lookup');
+    await expectLater(
+      feed.client().fetchFeeds(),
+      failsWith(RefreshFailure.noConnection),
+    );
+  });
+
+  test('AC-15.2 an HTTP error is "Service unavailable"', () async {
+    feed.failWith = (_) async => http.Response('down', 503);
+    await expectLater(
+      feed.client().fetchFeeds(),
+      failsWith(RefreshFailure.serviceUnavailable),
+    );
+  });
+
+  test('AC-15.2 invalid data is "Service unavailable"', () async {
+    final client = feed.client();
+    final feeds = await client.fetchFeeds();
+    for (final body in ['<html>', '{"data": 1}', '']) {
+      feed.statusBody = body;
+      await expectLater(
+        client.fetchStationStatus(feeds),
+        failsWith(RefreshFailure.serviceUnavailable),
+        reason: body,
+      );
+    }
+  });
+
+  test(
+    'AC-15.2 no answer within the timeout is "Service unavailable"',
+    () async {
+      final never = Completer<http.Response>();
+      feed.failWith = (_) => never.future;
+      // D-037 uses 15 s; a short timeout keeps the test fast.
+      await expectLater(
+        feed.client(timeout: const Duration(milliseconds: 50)).fetchFeeds(),
+        failsWith(RefreshFailure.serviceUnavailable),
+      );
+    },
+  );
+
+  test('the default timeout is 15 s (D-037)', () {
+    expect(feed.client().timeout, const Duration(seconds: 15));
+  });
+}
