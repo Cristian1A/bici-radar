@@ -18,7 +18,8 @@ Requirements live in `docs/`: start with `docs/README.md`.
 | `.agents/tools/` | Helper scripts for agents (Python, standard library only) |
 | `tests/tools/` | Tests for the agent tools |
 | `env/` | Local Python virtual environment for the tools — **do not modify or read** |
-| `lib/`, `android/`, `test/` | Flutter app (not created yet; see `.agents/skills/architecture/SKILL.md`) |
+| `lib/`, `test/` | Flutter app: only `lib/domain/` so far (see `.agents/skills/architecture/SKILL.md`) |
+| `android/` | Native widget and Android project (not created yet) |
 
 ## Environment
 

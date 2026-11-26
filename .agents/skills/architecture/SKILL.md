@@ -5,7 +5,7 @@ description: Code structure, layers and dependencies of the BiciRadar Flutter ap
 
 # Architecture
 
-> Status: target layout. The Flutter project does not exist yet; create it to match this skill.
+> Status: `lib/domain/` exists (pure Dart, tested). `data/`, `platform/`, `l10n/` and `android/` are still to be created; `android/` waits for the application id (Q-024).
 > The widget-refresh and location mechanism is still an open question (`Q-003`): validate it with a prototype before building on it.
 
 ## Layout

@@ -2,6 +2,49 @@
 
 > Resolves Q-005 and Q-011. Based on the SRS (§6, widget state model) and the decisions `D-xxx` cited.
 
+## Delivery status
+
+Updated 2026-11-26 from the exports in `assets/` (`<Style>/Compact/<State>.png`, `<Style>/Expanded/<State>/<N> station(s).png`).
+
+| Item | Status |
+|---|---|
+| Remove "LIVE" / "NEARBY" / "OFFLINE" | Done (3 styles) |
+| Refresh and operator icons in the header | Done (3 styles) |
+| Tappable affordance on rows (chevron) | Done (3 styles) |
+| Traffic light per station, number always visible | Done (3 styles); contrast of the dots on Turquoise still to be measured |
+| Relative age ("Now", "7 min ago", "2 h ago") | Done |
+| Long names | Wrap to 2 lines in Urban and Quiet; Turquoise untested with Spanish copy |
+| E1 expanded with 1 and 2 stations | Done (3 styles, every state) |
+| E2 one row "Unavailable" | **Pending**. The current "Unavailable" export dims every row ("Data unavailable"), which is the state E8 replaces |
+| E3–E11 | **Pending** |
+| P1, P2 | **Pending** |
+| Spanish versions (E5, E9, E10 at least) | **Pending** |
+| Components and colour tokens | Not verifiable from PNG exports |
+
+New elements not in the brief: summary footer in the expanded widget and status label in the compact one (see Q-021).
+
+### Follow-up prompt (only what is missing)
+
+```text
+Continue the BiciRadar widget design system. The 3 styles (Turquoise Motion, Urban Signal, Quiet Mobility) already have header controls, row chevrons, traffic light, relative age and the expanded layouts with 1, 2 and 3 stations. Keep all of that as is.
+
+Add, in all 3 styles and both sizes (compact 2x2, expanded 4x2):
+E2 one row "Unavailable" (no figures), other rows normal
+E3 loading: data stays, refresh icon shows activity
+E4 stale data >15 min: dimmed, age emphasized
+E5-E7 last data + one shared notice component: "No connection" / "Service unavailable" / "Couldn't get your location"
+E8 error, no data ever: message + big Refresh (replaces the all-dashes "Unavailable")
+E9 "No stations nearby" (not a failure)
+E10 "Tap to turn on location" (whole widget = button)
+E11 "Turn on precise location" (same)
+
+Spanish versions of at least E5, E9, E10 (Sin conexión, Sin estaciones cercanas, Toca para activar la ubicación). Test Turquoise long names in Spanish.
+
+App screens (neutral, Turquoise-based): P1 widget setup (style picker with live preview, precise location request, confirm); P2 home (welcome, how to add the widget, permission status, data credits, privacy link).
+
+Native Android widget constraints: flat layers, no blur, system fonts, simple vector icons. Frames named Style/Size/State. Turquoise first.
+```
+
 ## Short prompt (≤ 2,000 characters)
 
 For tools with a character limit. The full brief below has the details.

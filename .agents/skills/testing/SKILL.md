@@ -18,6 +18,14 @@ description: Write and run tests for BiciRadar (Dart domain logic, GBFS parsing,
 - **Domain tests are pure:** no plugins, no network, no clock. Inject `now` and the user's position.
 - **GBFS fixtures:** real snapshots stored in `test/fixtures/gbfs/`, produced with `python3 .agents/tools/gbfs_snapshot.py`. Never call the live feed from tests.
 - **Platform code** (`lib/platform/`) is tested behind interfaces with fakes; real-device behavior goes in the manual checklist of the MVP validation.
+- **UI layers (D-041):**
+  | Layer | Tool | Where | Runs in CI |
+  |---|---|---|---|
+  | Domain and data logic | `flutter test` | `test/` | Yes |
+  | Native widget layouts (RemoteViews, every state × style × size) | Roborazzi screenshot tests | `android/app/src/test/` | Yes (JVM, no emulator) |
+  | Flutter app screens (P1 setup, P2 home) | Golden tests (`matchesGoldenFile`) | `test/` | Yes |
+  | End-to-end: permission dialogs, widget taps, Maps and operator intents | Patrol | `integration_test/` | Emulator only |
+  Selenium and Playwright are **not** used: they drive browsers and cannot reach a home-screen widget or system dialogs.
 - **Agent tools:** `unittest` (standard library), in `tests/tools/test_<tool>.py`; filesystem tests use a temporary directory and never write into the repo.
 
 ## Example (domain)
