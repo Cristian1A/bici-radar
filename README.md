@@ -2,12 +2,17 @@
 
 An Android home-screen widget that shows bike availability at the nearest **BiciMAD** (Madrid's public bike-sharing) stations at a glance — without opening the official app or a map.
 
-<p>
-  <img src="assets/01%20%C2%B7%20Turquoise%20motion/Compact/High.png" alt="Compact widget, Turquoise Motion style" height="160">
-  <img src="assets/01%20%C2%B7%20Turquoise%20motion/Expanded/High/3%20stations.png" alt="Expanded widget, Turquoise Motion style" height="160">
-</p>
+## Three styles, your choice
 
-> **Status:** requirements defined, app not started. Design references are early explorations.
+Each widget can use any of the three styles, chosen when you place it. Turquoise Motion is the default.
+
+| | Compact 2×2 | Expanded 4×2 |
+|---|---|---|
+| **Turquoise Motion** | <img src="assets/01%20%C2%B7%20Turquoise%20motion/Compact/High.png" alt="Compact widget, Turquoise Motion style" height="140"> | <img src="assets/01%20%C2%B7%20Turquoise%20motion/Expanded/High/3%20stations.png" alt="Expanded widget, Turquoise Motion style" height="140"> |
+| **Urban Signal** | <img src="assets/02%20%C2%B7%20Urban%20signal/Compact/High.png" alt="Compact widget, Urban Signal style" height="140"> | <img src="assets/02%20%C2%B7%20Urban%20signal/Expanded/High/3%20stations.png" alt="Expanded widget, Urban Signal style" height="140"> |
+| **Quiet Mobility** | <img src="assets/03%20%C2%B7%20Quiet%20mobility/Compact/High.png" alt="Compact widget, Quiet Mobility style" height="140"> | <img src="assets/03%20%C2%B7%20Quiet%20mobility/Expanded/High/3%20stations.png" alt="Expanded widget, Quiet Mobility style" height="140"> |
+
+> **Status:** in development. Business logic, data access and translations are done and tested; the Android widget itself is next. The images are design references: some states are still being designed.
 
 ## What it does (MVP)
 
@@ -30,10 +35,12 @@ Product and requirements docs live in [`docs/`](docs/README.md): PRD, SRS, user 
 
 ## Development
 
-Planned stack: Flutter, [`home_widget`](https://pub.dev/packages/home_widget), Geolocator, WorkManager.
+Stack: Flutter with pure Dart business logic (`lib/domain`), the GBFS client and local storage (`lib/data`), Spanish/English strings (`lib/l10n`). Planned for the widget: [`home_widget`](https://pub.dev/packages/home_widget), Geolocator, WorkManager.
 Rules for contributors and AI agents: [AGENTS.md](AGENTS.md) · [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ```bash
+flutter pub get
+dart format --set-exit-if-changed . && flutter analyze && flutter test
 python3 -m unittest discover -s tests/tools      # agent tools
 python3 .agents/tools/traceability.py --check    # requirements coverage
 ```
@@ -42,6 +49,8 @@ python3 .agents/tools/traceability.py --check    # requirements coverage
 
 Station data: Madrid City Council — BiciMAD, open data ([datos.madrid.es](https://datos.madrid.es)). BiciRadar is an independent project, not affiliated with EMT Madrid or BiciMAD.
 
+The feed snapshots in `test/fixtures/` are Madrid open data under the City Council's terms, not under this repository's licence.
+
 ## Licence
 
-To be decided.
+[MIT](LICENSE) © 2026 Cristian A. Vlad.
