@@ -38,6 +38,11 @@ WidgetState resolve({
   now: t0.add(age),
 );
 
+StationsState stationsState(WidgetState s) {
+  expect(s, isA<StationsState>());
+  return s as StationsState;
+}
+
 void main() {
   group('isStale (FR-DSP-07, D-013)', () {
     test('exactly 15 min is not stale', () {
@@ -95,9 +100,9 @@ void main() {
 
     test('AC-15.1 S6 keeps the data with the "No connection" notice', () {
       final s = snapshot();
-      final r =
-          resolve(snap: s, failure: RefreshFailure.noConnection)
-              as StationsState;
+      final r = stationsState(
+        resolve(snap: s, failure: RefreshFailure.noConnection),
+      );
       expect(r.snapshot, same(s));
       expect(r.notice, RefreshFailure.noConnection);
     });
@@ -119,13 +124,13 @@ void main() {
     });
 
     test('S5 and S6 combine: stale data with a notice', () {
-      final r =
-          resolve(
-                snap: snapshot(),
-                failure: RefreshFailure.noConnection,
-                age: const Duration(hours: 2),
-              )
-              as StationsState;
+      final r = stationsState(
+        resolve(
+          snap: snapshot(),
+          failure: RefreshFailure.noConnection,
+          age: const Duration(hours: 2),
+        ),
+      );
       expect(r.stale, isTrue);
       expect(r.notice, RefreshFailure.noConnection);
     });
