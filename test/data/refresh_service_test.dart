@@ -258,6 +258,118 @@ void main() {
     });
   });
 
+  // F-07 (audit 2026-11-30): any unexpected failure has a defined outcome
+  // and never loses the last good snapshot (FR-ERR-04, Q-026).
+  group('unexpected failures', () {
+    final t1 = t0.add(const Duration(minutes: 15));
+
+    test('an unexpected exception is "Service unavailable"', () async {
+      await manual();
+      feed.failWith = (_) => throw const FormatException('unexpected');
+      final d = await manual(now: t1);
+      expect(ids(d), ['1406', '2403', '1413']);
+      expect(d.snapshot!.fetchedAt, t0);
+      expect(d.lastFailure, RefreshFailure.serviceUnavailable);
+    });
+
+    test('an Error is recorded, then rethrown for crash reports', () async {
+      await manual();
+      feed.failWith = (_) => throw StateError('bug');
+      await expectLater(manual(now: t1), throwsStateError);
+      final stored = await store.readWidget(1);
+      expect(stored.snapshot!.fetchedAt, t0);
+      expect(stored.lastFailure, RefreshFailure.serviceUnavailable);
+    });
+
+    test('automatic refresh: an unexpected exception keeps the data', () async {
+      await manual();
+      feed.failWith = (_) => throw const FormatException('unexpected');
+      final d = (await service.automaticRefresh(widgetIds: [1], now: t1))[1]!;
+      expect(d.snapshot!.fetchedAt, t0);
+      expect(d.lastFailure, RefreshFailure.serviceUnavailable);
+    });
+
+    test('automatic refresh: an Error is recorded, then rethrown', () async {
+      await manual();
+      feed.failWith = (_) => throw StateError('bug');
+      await expectLater(
+        service.automaticRefresh(widgetIds: [1], now: t1),
+        throwsStateError,
+      );
+      final stored = await store.readWidget(1);
+      expect(stored.snapshot!.fetchedAt, t0);
+      expect(stored.lastFailure, RefreshFailure.serviceUnavailable);
+    });
+  });
+
+  // F-04 (audit 2026-11-30): a refresh started earlier must never overwrite
+  // the result of a refresh that finished later (FR-SEL-09, FR-ERR-04).
+  group('concurrent refreshes', () {
+    const north = GeoPoint(40.4250, -3.7050);
+    final t1 = t0.add(const Duration(minutes: 15));
+    final t2 = t0.add(const Duration(minutes: 16));
+
+    test(
+      'FR-SEL-09 a slower automatic refresh keeps a newer manual set',
+      () async {
+        await manual();
+        final gate = feed.hold('station_status');
+        final automatic = service.automaticRefresh(widgetIds: [1], now: t1);
+        await gate.arrived;
+
+        final newer = await manual(origin: north, now: t2);
+        expect(ids(newer), isNot(['1406', '2403', '1413']));
+
+        gate.release();
+        final result = (await automatic)[1]!;
+        final stored = await store.readWidget(1);
+        expect(ids(stored), ids(newer));
+        expect(stored.snapshot!.fetchedAt, t2);
+        expect(ids(result), ids(newer), reason: 'returns what is stored');
+      },
+    );
+
+    test(
+      'FR-SEL-09 a slower failed automatic refresh keeps a newer manual set',
+      () async {
+        await manual();
+        final gate = feed.hold('station_status');
+        final automatic = service.automaticRefresh(widgetIds: [1], now: t1);
+        await gate.arrived;
+
+        final newer = await manual(origin: north, now: t2);
+        feed.failWith = (_) async => http.Response('down', 503);
+        gate.release();
+        await automatic;
+
+        final stored = await store.readWidget(1);
+        expect(ids(stored), ids(newer));
+        expect(stored.snapshot!.fetchedAt, t2);
+        expect(stored.lastFailure, isNull);
+      },
+    );
+
+    test(
+      'FR-ERR-04 a slower failed manual refresh keeps newer automatic data',
+      () async {
+        await manual();
+        final gate = feed.hold('discovery');
+        final failing = manual(now: t2);
+        await gate.arrived;
+
+        await service.automaticRefresh(widgetIds: [1], now: t1);
+        feed.failWith = (_) async => http.Response('down', 503);
+        gate.release();
+        final result = await failing;
+
+        final stored = await store.readWidget(1);
+        expect(stored.snapshot!.fetchedAt, t1, reason: 'not reverted to t0');
+        expect(stored.lastFailure, RefreshFailure.serviceUnavailable);
+        expect(result.snapshot!.fetchedAt, t1);
+      },
+    );
+  });
+
   test('AC-10.4 location failure keeps the set with its notice', () async {
     await manual();
     final d = await service.recordLocationFailure(1);

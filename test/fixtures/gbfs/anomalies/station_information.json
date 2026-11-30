@@ -1,0 +1,230 @@
+{
+ "last_updated": 1796055642,
+ "ttl": 0,
+ "data": {
+  "stations": [
+   {
+    "station_id": "1406",
+    "external_id": "bd1293eb-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "2 - Metro Callao",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4204,
+    "lon": -3.7056899999999997,
+    "altitude": 0.0,
+    "address": "Calle Miguel Moya, 1",
+    "capacity": 47,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "2",
+    "short_name": "2",
+    "nearby_distance": 0.0,
+    "station_area": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         -3.705777098028018,
+         40.4207645387523
+        ],
+        [
+         -3.705820013372256,
+         40.42036022653303
+        ],
+        [
+         -3.705637623159243,
+         40.420319386779795
+        ],
+        [
+         -3.705425728647067,
+         40.420335722684065
+        ],
+        [
+         -3.705457915155246,
+         40.420758412827674
+        ],
+        [
+         -3.705747593728854,
+         40.420784958496874
+        ],
+        [
+         -3.705777098028018,
+         40.42076045480266
+        ],
+        [
+         -3.705777098028018,
+         40.4207645387523
+        ]
+       ]
+      ]
+     ]
+    },
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1428",
+    "external_id": "bd12d301-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "25A - Plaza de Celenque A",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.4173703,
+    "lon": -3.7057791,
+    "altitude": 0.0,
+    "address": "Plaza de Celenque, 1",
+    "capacity": 24,
+    "is_charging_station": true,
+    "geofenced_capacity": 0,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "25A",
+    "short_name": "25A",
+    "nearby_distance": 0.0,
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "1975",
+    "external_id": "bd19d427-e361-11ef-b60c-0a6335ea8bbb",
+    "name": "455 - Luis de Hoyos Sáinz,  198",
+    "physical_configuration": "ELECTRICBIKESTATION",
+    "lat": 40.400094,
+    "lon": -3.6292746499999997,
+    "altitude": 0.0,
+    "address": "Luis de Hoyos Sáinz, 198",
+    "capacity": 43,
+    "is_charging_station": true,
+    "geofenced_capacity": 20,
+    "rental_methods": [
+     "key",
+     "transitcard",
+     "creditcard",
+     "phone"
+    ],
+    "is_virtual_station": false,
+    "groups": [
+     "Estaciones Eléctricas"
+    ],
+    "obcn": "455",
+    "short_name": "455",
+    "nearby_distance": 0.0,
+    "station_area": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         -3.6293271880602584,
+         40.40038771180133
+        ],
+        [
+         -3.62964346522024,
+         40.39984148609228
+        ],
+        [
+         -3.6294322412603175,
+         40.399741227965265
+        ],
+        [
+         -3.629092494730528,
+         40.40030668884939
+        ],
+        [
+         -3.6293271880602584,
+         40.40038771180133
+        ]
+       ]
+      ]
+     ]
+    },
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   },
+   {
+    "station_id": "2477",
+    "external_id": "8ac23cca-dd47-4c91-bce0-dc06b90af817",
+    "name": "Parking Recoletos - Estación Virtual",
+    "lat": 40.42047,
+    "lon": -3.692336,
+    "altitude": 0.0,
+    "address": "Parking Recoletos - Estación Virtual",
+    "post_code": "28001",
+    "capacity": 40,
+    "is_charging_station": false,
+    "geofenced_capacity": 40,
+    "is_virtual_station": true,
+    "groups": [
+     "Estaciones Virtuales"
+    ],
+    "obcn": "8012",
+    "short_name": "8012",
+    "nearby_distance": 20.0,
+    "station_area": {
+     "type": "MultiPolygon",
+     "coordinates": [
+      [
+       [
+        [
+         -3.69247776621242,
+         40.42156368423659
+        ],
+        [
+         -3.691190733401839,
+         40.421362903177425
+        ],
+        [
+         -3.6920452387920193,
+         40.419756632230985
+        ],
+        [
+         -3.692994689225685,
+         40.42003773245091
+        ],
+        [
+         -3.692910293631712,
+         40.420664180144
+        ],
+        [
+         -3.692794249690337,
+         40.4209051200111
+        ],
+        [
+         -3.6927204035447687,
+         40.4210737774045
+        ],
+        [
+         -3.69247776621242,
+         40.42156368423659
+        ]
+       ]
+      ]
+     ]
+    },
+    "_bluetooth_id": "",
+    "_ride_code_support": true,
+    "rental_uris": {}
+   }
+  ]
+ },
+ "version": "2.3"
+}

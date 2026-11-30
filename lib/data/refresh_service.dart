@@ -47,15 +47,20 @@ class RefreshService {
   /// Manual refresh with a valid [origin] (FR-SEL-09): downloads the data,
   /// selects the stations again and stores the new snapshot (FR-DAT-04).
   ///
-  /// On failure the previous snapshot is kept unchanged, with its time
-  /// (FR-ERR-04), and the failure is recorded as the notice.
+  /// On failure the stored snapshot is kept unchanged, with its time
+  /// (FR-ERR-04), and the failure is recorded as the notice. The snapshot is
+  /// read again at that point, so data written meanwhile by an automatic
+  /// refresh is not reverted.
+  ///
+  /// Any unexpected exception is recorded as "Service unavailable" (Q-026).
+  /// Errors (programming bugs) are recorded the same way and then rethrown,
+  /// so crash reporting still sees them.
   Future<WidgetData> manualRefresh({
     required int widgetId,
     required GeoPoint origin,
     required WidgetSize size,
     required DateTime now,
   }) async {
-    final previous = await _store.readWidget(widgetId);
     try {
       // The discovery document is small: reading it on every manual refresh
       // picks up moved feeds. Automatic refreshes reuse the stored URLs.
@@ -75,10 +80,12 @@ class RefreshService {
         WidgetData(snapshot: snapshotFromSelection(selection, fetchedAt: now)),
       );
     } on FeedException catch (e) {
-      return _save(
-        widgetId,
-        WidgetData(snapshot: previous.snapshot, lastFailure: e.failure),
-      );
+      return _recordFailure(widgetId, e.failure);
+    } on Exception {
+      return _recordFailure(widgetId, RefreshFailure.serviceUnavailable);
+    } on Error {
+      await _recordFailure(widgetId, RefreshFailure.serviceUnavailable);
+      rethrow;
     }
   }
 
@@ -86,7 +93,16 @@ class RefreshService {
   ///
   /// Downloads only `station_status`, once for all widgets, and updates the
   /// availability of each shown set without changing it. Widgets without
-  /// stations are left as they are. Returns the new data by widget id.
+  /// stations are left as they are. Returns the stored data by widget id.
+  ///
+  /// The download can take seconds. A widget whose snapshot changed in the
+  /// meantime (a manual refresh finished, or another automatic refresh) is
+  /// left untouched: an older refresh never overwrites a newer one (F-04,
+  /// FR-SEL-09). The store has no transactions, so a write landing between
+  /// the final read and the write of one widget is still possible; that
+  /// window is a few milliseconds instead of the whole download.
+  ///
+  /// Unexpected exceptions are handled as in [manualRefresh].
   Future<Map<int, WidgetData>> automaticRefresh({
     required Iterable<int> widgetIds,
     required DateTime now,
@@ -102,6 +118,7 @@ class RefreshService {
 
     Map<String, Availability>? statuses;
     RefreshFailure? failure;
+    (Error, StackTrace)? error;
     try {
       // Feeds are stored by the first manual refresh. Discovery is only read
       // here if that store was lost.
@@ -110,38 +127,37 @@ class RefreshService {
       statuses = await _client.fetchStationStatus(feeds);
     } on FeedException catch (e) {
       failure = e.failure;
+    } on Exception {
+      failure = RefreshFailure.serviceUnavailable;
+    } on Error catch (e, stack) {
+      failure = RefreshFailure.serviceUnavailable;
+      error = (e, stack);
     }
 
     for (final id in toUpdate) {
-      final snapshot = current[id]!.snapshot!;
-      current[id] = await _save(
+      final read = current[id]!.snapshot!;
+      current[id] = await _saveIfUnchanged(
         id,
+        read,
         statuses == null
-            ? WidgetData(snapshot: snapshot, lastFailure: failure)
+            ? WidgetData(snapshot: read, lastFailure: failure)
             : WidgetData(
                 snapshot: updateAvailability(
-                  snapshot,
+                  read,
                   statuses: statuses,
                   fetchedAt: now,
                 ),
               ),
       );
     }
+    if (error case (final e, final stack)) Error.throwWithStackTrace(e, stack);
     return current;
   }
 
   /// No valid location within the wait (FR-LOC-06): the shown set is kept
   /// and the "Couldn't get your location" notice is recorded.
-  Future<WidgetData> recordLocationFailure(int widgetId) async {
-    final previous = await _store.readWidget(widgetId);
-    return _save(
-      widgetId,
-      WidgetData(
-        snapshot: previous.snapshot,
-        lastFailure: RefreshFailure.locationUnavailable,
-      ),
-    );
-  }
+  Future<WidgetData> recordLocationFailure(int widgetId) =>
+      _recordFailure(widgetId, RefreshFailure.locationUnavailable);
 
   Future<List<StationInfo>> _stationInfo(
     GbfsFeeds feeds,
@@ -167,4 +183,38 @@ class RefreshService {
     await _store.writeWidget(widgetId, data);
     return data;
   }
+
+  /// Keeps the stored snapshot, whatever it is now, and records [failure].
+  Future<WidgetData> _recordFailure(
+    int widgetId,
+    RefreshFailure failure,
+  ) async {
+    final stored = await _store.readWidget(widgetId);
+    return _save(
+      widgetId,
+      WidgetData(snapshot: stored.snapshot, lastFailure: failure),
+    );
+  }
+
+  /// Writes [data] only if the widget still holds the snapshot [read] at the
+  /// start of the refresh; otherwise returns what is stored now.
+  Future<WidgetData> _saveIfUnchanged(
+    int widgetId,
+    Snapshot read,
+    WidgetData data,
+  ) async {
+    final stored = await _store.readWidget(widgetId);
+    if (!_sameSnapshot(stored.snapshot, read)) return stored;
+    return _save(widgetId, data);
+  }
+}
+
+/// Same refresh: same fetch time and same shown set, in order.
+bool _sameSnapshot(Snapshot? a, Snapshot b) {
+  if (a == null || a.fetchedAt != b.fetchedAt) return false;
+  if (a.stations.length != b.stations.length) return false;
+  for (var i = 0; i < a.stations.length; i++) {
+    if (a.stations[i].id != b.stations[i].id) return false;
+  }
+  return true;
 }

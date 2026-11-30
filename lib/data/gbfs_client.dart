@@ -6,6 +6,7 @@ library;
 
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io' show TlsException;
 
 import 'package:http/http.dart' as http;
 
@@ -60,11 +61,19 @@ class GbfsClient {
         'refusing non-HTTPS URL',
       );
     }
+    // On timeout the request is also aborted, so a background refresh does
+    // not keep downloading after giving up. Clients that cannot abort (e.g.
+    // MockClient) still fail on time through `timeout`.
+    final abort = Completer<void>();
     final http.Response response;
     try {
-      response = await _http
-          .get(url, headers: const {'Accept': 'application/json'})
-          .timeout(timeout);
+      response = await _send(url, abort.future).timeout(
+        timeout,
+        onTimeout: () {
+          abort.complete();
+          throw TimeoutException(null, timeout);
+        },
+      );
     } on TimeoutException {
       throw FeedException(
         RefreshFailure.serviceUnavailable,
@@ -74,6 +83,10 @@ class GbfsClient {
       // DNS failure, refused or dropped connection: the device is offline or
       // cannot reach the server.
       throw FeedException(RefreshFailure.noConnection, e.message);
+    } on TlsException catch (e) {
+      // Not wrapped by package:http. Usually a captive portal or a wrong
+      // device clock rather than the operator's server (Q-026).
+      throw FeedException(RefreshFailure.noConnection, 'TLS: ${e.message}');
     }
     if (response.statusCode != 200) {
       throw FeedException(
@@ -82,6 +95,26 @@ class GbfsClient {
       );
     }
     return utf8.decode(response.bodyBytes, allowMalformed: true);
+  }
+
+  Future<http.Response> _send(Uri url, Future<void> abortTrigger) async {
+    final request = http.AbortableRequest(
+      'GET',
+      url,
+      abortTrigger: abortTrigger,
+    )..headers['Accept'] = 'application/json';
+    final streamed = await _http.send(request);
+    // Redirects are followed by the platform client (the BiciMAD discovery
+    // URL redirects twice, TF-007): the final URL must be HTTPS too
+    // (NFR-SEC-02).
+    if (streamed case http.BaseResponseWithUrl(:final url)
+        when url.hasScheme && url.scheme != 'https') {
+      throw FeedException(
+        RefreshFailure.serviceUnavailable,
+        'redirected to a non-HTTPS URL',
+      );
+    }
+    return http.Response.fromStream(streamed);
   }
 
   T _parse<T>(String body, T Function(Object? json) parse) {

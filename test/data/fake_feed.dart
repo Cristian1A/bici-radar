@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:bici_radar/data/gbfs_client.dart';
@@ -19,8 +20,20 @@ class FakeFeed {
   /// Overrides the body of `station_status`.
   String? statusBody;
 
+  final Map<String, FeedGate> _gates = {};
+
+  /// Holds the next request for [feed] (`discovery`, `station_status`…)
+  /// until [FeedGate.release], to interleave concurrent refreshes in tests.
+  /// [failWith] is checked after the release, so a held request can still
+  /// be made to fail.
+  FeedGate hold(String feed) => _gates[feed] = FeedGate();
+
   late final http.Client httpClient = MockClient((request) async {
     requests.add(request.url);
+    if (_gates.remove(_feedName(request.url)) case final gate?) {
+      gate._arrived.complete();
+      await gate._open.future;
+    }
     if (failWith case final f?) return f(request);
     final path = request.url.path;
     if (request.url == bicimad.discoveryUrl) {
@@ -38,14 +51,26 @@ class FakeFeed {
   GbfsClient client({Duration timeout = const Duration(seconds: 15)}) =>
       GbfsClient(network: bicimad, httpClient: httpClient, timeout: timeout);
 
-  List<String> get feedsRequested => [
-    for (final u in requests)
-      u == bicimad.discoveryUrl ? 'discovery' : u.pathSegments.last,
-  ];
+  List<String> get feedsRequested => [for (final u in requests) _feedName(u)];
+
+  static String _feedName(Uri u) =>
+      u == bicimad.discoveryUrl ? 'discovery' : u.pathSegments.last;
 
   static http.Response _json(String body) => http.Response.bytes(
     utf8.encode(body),
     200,
     headers: {'content-type': 'application/json'},
   );
+}
+
+/// A request held by [FakeFeed.hold].
+class FeedGate {
+  final Completer<void> _arrived = Completer<void>();
+  final Completer<void> _open = Completer<void>();
+
+  /// Completes when the held request reaches the server.
+  Future<void> get arrived => _arrived.future;
+
+  /// Lets the held request continue.
+  void release() => _open.complete();
 }

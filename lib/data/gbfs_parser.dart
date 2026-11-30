@@ -70,19 +70,31 @@ GbfsFeeds parseDiscovery(Object? json, {required String language}) {
 }
 
 /// Reads `station_information`. Entries without a usable id, name or
-/// coordinates are skipped (Q-025).
-List<StationInfo> parseStationInformation(Object? json) => [
-  for (final s in _stations(json, 'station_information'))
-    if (_infoFrom(s) case final StationInfo info) info,
-];
+/// coordinates are skipped (Q-025). A repeated `station_id` keeps its first
+/// entry, so a station is never shown twice (Q-026).
+List<StationInfo> parseStationInformation(Object? json) {
+  final seen = <String>{};
+  return [
+    for (final s in _stations(json, 'station_information'))
+      if (_infoFrom(s) case final StationInfo info)
+        if (seen.add(info.id)) info,
+  ];
+}
 
 /// Reads `station_status` as availability by `station_id`. Entries without
-/// a usable id or counts are skipped (Q-025).
-Map<String, Availability> parseStationStatus(Object? json) => {
-  for (final s in _stations(json, 'station_status'))
-    if (s['station_id'] case final String id)
-      if (_availabilityFrom(s) case final Availability a) id: a,
-};
+/// a usable id or counts, or with negative counts, are skipped (Q-025). A
+/// repeated `station_id` keeps its first entry (Q-026).
+Map<String, Availability> parseStationStatus(Object? json) {
+  final result = <String, Availability>{};
+  for (final s in _stations(json, 'station_status')) {
+    if (s['station_id'] case final String id) {
+      if (_availabilityFrom(s) case final Availability a) {
+        result.putIfAbsent(id, () => a);
+      }
+    }
+  }
+  return result;
+}
 
 /// Joins static data and availability by `station_id` (FR-DAT-02). A station
 /// missing from [statuses] has no availability, so it is not in service.
@@ -123,6 +135,8 @@ Availability? _availabilityFrom(Map<String, Object?> s) {
   if (bikes is! int || docks is! int || installed == null || renting == null) {
     return null;
   }
+  // GBFS 2.3: counts are non-negative integers.
+  if (bikes < 0 || docks < 0) return null;
   final status = s['status'];
   return Availability(
     bikes: bikes,
