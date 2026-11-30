@@ -18,6 +18,7 @@
   "errorNoData": "No se pudieron cargar las estaciones",
   "dataCredits": "Datos: Ayuntamiento de Madrid — BiciMAD, datos abiertos",
   "stationRowDescription": "{name}, {bikes} {bikesLabel}, {docks} {docksLabel}, {distance}. Abre la ruta a pie.",
+  "stationRowNoDocksDescription": "{name}, {bikes} {bikesLabel}, {distance}. Abre la ruta a pie.",
   "stationRowUnavailableDescription": "{name}, no disponible, {distance}. Abre la ruta a pie.",
   "openOperatorApp": "Abrir la app de {network}"
 }

@@ -24,7 +24,8 @@ void main() {
     final infos = await client.fetchStationInformation(feeds);
     final statuses = await client.fetchStationStatus(feeds);
     expect(infos, hasLength(77));
-    expect(statuses, hasLength(77));
+    expect(statuses.stations, hasLength(77));
+    expect(statuses.lastUpdated, DateTime.utc(2026, 11, 26, 12, 41, 51));
     expect(feed.feedsRequested, [
       'discovery',
       'station_information',
@@ -46,6 +47,31 @@ void main() {
       feed.client().fetchFeeds(),
       failsWith(RefreshFailure.noConnection),
     );
+  });
+
+  test('D-044 only HTTP 404 and invalid documents mean "feed moved"', () async {
+    Future<FeedException> failure(http.Response r) async {
+      feed.failWith = (_) async => r;
+      try {
+        await feed.client().fetchFeeds();
+      } on FeedException catch (e) {
+        return e;
+      }
+      fail('no exception');
+    }
+
+    expect((await failure(http.Response('gone', 404))).feedMoved, isTrue);
+    expect((await failure(http.Response('<html>', 200))).feedMoved, isTrue);
+    expect((await failure(http.Response('{"x": 1}', 200))).feedMoved, isTrue);
+    for (final code in [500, 502, 503, 403, 410]) {
+      expect((await failure(http.Response('', code))).feedMoved, isFalse);
+    }
+    feed.failWith = (_) => throw http.ClientException('offline');
+    try {
+      await feed.client().fetchFeeds();
+    } on FeedException catch (e) {
+      expect(e.feedMoved, isFalse);
+    }
   });
 
   test('AC-15.2 an HTTP error is "Service unavailable"', () async {

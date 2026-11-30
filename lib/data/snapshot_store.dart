@@ -42,6 +42,17 @@ class StationInfoCache {
   final List<StationInfo> infos;
 }
 
+/// Feed URLs with the time they were read from discovery (D-044).
+class StoredFeeds {
+  const StoredFeeds({required this.feeds, required this.discoveredAt});
+
+  final GbfsFeeds feeds;
+
+  /// Data stored before D-044 has no time and reads as the epoch, so the
+  /// next manual refresh reads discovery again.
+  final DateTime discoveredAt;
+}
+
 /// What a widget instance last showed: its snapshot and the failure of its
 /// last refresh, if any (S6, S8).
 class WidgetData {
@@ -65,11 +76,28 @@ class SnapshotStore {
   String get _infoKey => '$networkId.station_information';
   String _widgetKey(int widgetId) => '$networkId.widget.$widgetId';
 
-  Future<GbfsFeeds?> readFeeds() =>
-      _readJson(_feedsKey, (j) => GbfsFeeds.fromJson(_obj(j)));
+  Future<StoredFeeds?> readFeeds() => _readJson(_feedsKey, (j) {
+    final m = _obj(j);
+    final at = m['discovered_at'] as String?;
+    return StoredFeeds(
+      feeds: GbfsFeeds.fromJson(m),
+      discoveredAt: at == null
+          ? DateTime.fromMillisecondsSinceEpoch(0, isUtc: true)
+          : DateTime.parse(at),
+    );
+  });
 
-  Future<void> writeFeeds(GbfsFeeds feeds) =>
-      _kv.write(_feedsKey, jsonEncode(feeds.toJson()));
+  Future<void> writeFeeds(GbfsFeeds feeds, {required DateTime discoveredAt}) =>
+      _kv.write(
+        _feedsKey,
+        jsonEncode({
+          ...feeds.toJson(),
+          'discovered_at': discoveredAt.toUtc().toIso8601String(),
+        }),
+      );
+
+  /// Forgets the feed URLs, as if storage had been cleared.
+  Future<void> deleteFeeds() => _kv.delete(_feedsKey);
 
   Future<StationInfoCache?> readStationInfo() =>
       _readJson(_infoKey, (j) => _infoCacheFromJson(_obj(j)));
@@ -113,7 +141,12 @@ Map<String, Object?> _infoCacheToJson(StationInfoCache c) => {
   'fetched_at': c.fetchedAt.toUtc().toIso8601String(),
   'stations': [
     for (final i in c.infos)
-      {'id': i.id, 'name': i.name, 'location': _point(i.location)},
+      {
+        'id': i.id,
+        'name': i.name,
+        'location': _point(i.location),
+        if (i.isVirtual) 'virtual': true,
+      },
   ],
 };
 
@@ -125,6 +158,7 @@ StationInfoCache _infoCacheFromJson(Map<String, Object?> m) => StationInfoCache(
         id: _obj(s)['id']! as String,
         name: _obj(s)['name']! as String,
         location: _pointFrom(_obj(s)['location']),
+        isVirtual: _obj(s)['virtual'] == true,
       ),
   ],
 );
@@ -137,6 +171,8 @@ Map<String, Object?>? _availabilityToJson(Availability? a) => a == null
         'is_installed': a.isInstalled,
         'is_renting': a.isRenting,
         'status': a.status,
+        if (a.lastReported case final t?)
+          'last_reported': t.toUtc().toIso8601String(),
       };
 
 Availability? _availabilityFrom(Object? v) {
@@ -144,10 +180,14 @@ Availability? _availabilityFrom(Object? v) {
   final m = _obj(v);
   return Availability(
     bikes: m['bikes']! as int,
-    docks: m['docks']! as int,
+    docks: m['docks'] as int?,
     isInstalled: m['is_installed']! as bool,
     isRenting: m['is_renting']! as bool,
     status: m['status'] as String?,
+    lastReported: switch (m['last_reported']) {
+      final String t => DateTime.parse(t),
+      _ => null,
+    },
   );
 }
 
@@ -157,6 +197,8 @@ Map<String, Object?> _widgetToJson(WidgetData d) => {
       ? null
       : {
           'fetched_at': d.snapshot!.fetchedAt.toUtc().toIso8601String(),
+          if (d.snapshot!.feedUpdatedAt case final t?)
+            'feed_updated_at': t.toUtc().toIso8601String(),
           'stations': [
             for (final s in d.snapshot!.stations)
               {
@@ -165,6 +207,8 @@ Map<String, Object?> _widgetToJson(WidgetData d) => {
                 'location': _point(s.location),
                 'distance_m': s.distanceMeters,
                 'availability': _availabilityToJson(s.availability),
+                if (s.isVirtual) 'virtual': true,
+                if (s.silent) 'silent': true,
               },
           ],
         },
@@ -179,6 +223,10 @@ WidgetData _widgetFromJson(Map<String, Object?> m) {
         ? null
         : Snapshot(
             fetchedAt: DateTime.parse(snap['fetched_at']! as String),
+            feedUpdatedAt: switch (snap['feed_updated_at']) {
+              final String t => DateTime.parse(t),
+              _ => null,
+            },
             stations: [
               for (final s in snap['stations']! as List<Object?>)
                 ShownStation(
@@ -187,6 +235,8 @@ WidgetData _widgetFromJson(Map<String, Object?> m) {
                   location: _pointFrom(_obj(s)['location']),
                   distanceMeters: (_obj(s)['distance_m']! as num).toDouble(),
                   availability: _availabilityFrom(_obj(s)['availability']),
+                  isVirtual: _obj(s)['virtual'] == true,
+                  silent: _obj(s)['silent'] == true,
                 ),
             ],
           ),

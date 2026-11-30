@@ -17,7 +17,9 @@ import 'fixtures.dart';
 void main() {
   const seed = 20261130;
   const origins = 200;
-  final t0 = DateTime.utc(2026, 11, 26, 10);
+  // The fixture was taken at 12:41:51 UTC; origins run from then on, so
+  // more and more stations fall silent (D-046) as the minutes pass.
+  final t0 = DateTime.utc(2026, 11, 26, 12, 41, 51);
 
   final rawInfo = _rows(fixtureJson('station_information.json'));
   final rawStatus = {
@@ -25,17 +27,28 @@ void main() {
       s['station_id']! as String: s,
   };
 
-  /// FR-SEL-01..06 recomputed by hand from the raw feeds.
-  List<String> oracle(GeoPoint o, WidgetSize size) {
+  /// FR-SEL-01..06 and FR-SEL-10 recomputed by hand from the raw feeds.
+  List<String> oracle(
+    GeoPoint o,
+    WidgetSize size,
+    DateTime now, {
+    bool silence = true,
+  }) {
     final candidates = <(double, String)>[];
     for (final i in rawInfo) {
       final s = rawStatus[i['station_id']];
       if (s == null) continue;
       if (s['is_installed'] != true ||
           s['is_renting'] != true ||
-          s['status'] != 'IN_SERVICE') {
+          (s['status'] != null && s['status'] != 'IN_SERVICE')) {
         continue;
       }
+      final reported = s['last_reported']! as int;
+      final silent =
+          i['is_virtual_station'] != true &&
+          reported > 0 &&
+          now.millisecondsSinceEpoch - reported * 1000 > 60 * 60 * 1000;
+      if (silence && silent) continue;
       final d = _haversine(
         o.lat,
         o.lon,
@@ -79,12 +92,15 @@ void main() {
     );
 
     var withStations = 0;
+    var silenceMattered = 0;
     for (var i = 0; i < origins; i++) {
       final origin = randomOrigin(i);
       final size = i.isEven ? WidgetSize.expanded : WidgetSize.compact;
-      final expected = oracle(origin, size);
-      if (expected.isNotEmpty) withStations++;
       final now = t0.add(Duration(minutes: i + 1));
+      final expected = oracle(origin, size, now);
+      if (expected.isNotEmpty) withStations++;
+      final withoutRule = oracle(origin, size, now, silence: false);
+      if ('$withoutRule' != '$expected') silenceMattered++;
       final reason = 'origin #$i (seed $seed), $size';
 
       // 1. Nothing stored: discovery, status and information.
@@ -106,7 +122,12 @@ void main() {
         'station_information',
       ], reason: reason);
 
-      // 2. Feeds and station coordinates stored: no station_information.
+      // 2. Feeds and station coordinates stored: only station_status
+      // (D-044: the stored feed URLs are reused, no discovery).
+      // Unless step 4 of the previous origin left no stored URLs behind
+      // (a widget without stations downloads nothing, so nothing restores
+      // them): then discovery is read first (FR-DAT-07).
+      final hadUrls = await warmStore.readFeeds() != null;
       warmFeed.requests.clear();
       final w = await warm.manualRefresh(
         widgetId: 1,
@@ -116,14 +137,16 @@ void main() {
       );
       expect(_ids(w), expected, reason: 'warm $reason');
       expect(warmFeed.feedsRequested, [
-        'discovery',
+        if (!hadUrls) 'discovery',
         'station_status',
       ], reason: reason);
       for (final s in w.snapshot!.stations) {
         expect(s.distanceMeters, lessThanOrEqualTo(1000), reason: reason);
       }
 
-      // 3. Automatic with stored feed URLs: no discovery, same set.
+      // 3. Automatic with stored feed URLs: no discovery, same set. A few
+      // seconds later no station can fall silent in between, so every row
+      // keeps its figures.
       warmFeed.requests.clear();
       final a = (await warm.automaticRefresh(
         widgetIds: [1],
@@ -142,7 +165,7 @@ void main() {
       );
 
       // 4. Automatic after losing the stored feed URLs: discovery again.
-      warmKv.values.remove('bicimad.feeds');
+      await warmStore.deleteFeeds();
       warmFeed.requests.clear();
       final l = (await warm.automaticRefresh(
         widgetIds: [1],
@@ -160,9 +183,11 @@ void main() {
         expect(u.query, isEmpty, reason: reason);
       }
     }
-    // The sample must exercise both outcomes, or it proves little.
-    expect(withStations, greaterThan(origins ~/ 3));
+    // The sample must exercise both outcomes and the silent rule, or it
+    // proves little.
+    expect(withStations, greaterThan(origins ~/ 5));
     expect(withStations, lessThan(origins));
+    expect(silenceMattered, greaterThan(10));
   });
 }
 

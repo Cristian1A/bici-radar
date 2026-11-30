@@ -77,6 +77,17 @@
     }
   },
 
+  "stationRowNoDocksDescription": "{name}, {bikes} {bikesLabel}, {distance}. Opens the walking route.",
+  "@stationRowNoDocksDescription": {
+    "description": "Screen-reader description of a station row whose feed gives no free-dock count, e.g. a virtual station (NFR-ACC-02, D-047).",
+    "placeholders": {
+      "name": {"type": "String"},
+      "bikes": {"type": "int"},
+      "bikesLabel": {"type": "String"},
+      "distance": {"type": "String"}
+    }
+  },
+
   "stationRowUnavailableDescription": "{name}, unavailable, {distance}. Opens the walking route.",
   "@stationRowUnavailableDescription": {
     "description": "Screen-reader description of an unavailable station row (NFR-ACC-02).",

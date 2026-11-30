@@ -94,6 +94,16 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String stationRowNoDocksDescription(
+    String name,
+    int bikes,
+    String bikesLabel,
+    String distance,
+  ) {
+    return '$name, $bikes $bikesLabel, $distance. Abre la ruta a pie.';
+  }
+
+  @override
   String stationRowUnavailableDescription(String name, String distance) {
     return '$name, no disponible, $distance. Abre la ruta a pie.';
   }

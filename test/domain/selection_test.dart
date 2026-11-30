@@ -13,6 +13,7 @@ class LonAsMeters implements DistanceCalculator {
 }
 
 const origin = GeoPoint(0, 0);
+final now = DateTime.utc(2026, 11, 30, 12);
 
 Availability avail({
   int bikes = 5,
@@ -20,12 +21,14 @@ Availability avail({
   bool isInstalled = true,
   bool isRenting = true,
   String? status = 'IN_SERVICE',
+  DateTime? lastReported,
 }) => Availability(
   bikes: bikes,
   docks: docks,
   isInstalled: isInstalled,
   isRenting: isRenting,
   status: status,
+  lastReported: lastReported,
 );
 
 /// Station [meters] away. Pass `missingFromFeed: true` for a station absent
@@ -35,11 +38,13 @@ Station station(
   double meters, {
   Availability? availability,
   bool missingFromFeed = false,
+  bool isVirtual = false,
 }) => Station(
   id: id,
   name: '$id - Station $id',
   location: GeoPoint(0, meters),
   availability: missingFromFeed ? null : (availability ?? avail()),
+  isVirtual: isVirtual,
 );
 
 List<String> ids(List<NearbyStation> s) => [for (final n in s) n.station.id];
@@ -51,6 +56,7 @@ List<NearbyStation> select(
   stations: stations,
   origin: origin,
   size: size,
+  now: now,
   distance: const LonAsMeters(),
 );
 
@@ -106,6 +112,7 @@ void main() {
         stations: [station('a', 400), station('b', 600)],
         origin: origin,
         size: WidgetSize.expanded,
+        now: now,
         distance: const LonAsMeters(),
         radiusMeters: 500,
       );
@@ -128,11 +135,49 @@ void main() {
         station('installed', 100, availability: avail(isInstalled: false)),
         station('renting', 110, availability: avail(isRenting: false)),
         station('status', 120, availability: avail(status: 'NOT_IN_SERVICE')),
-        station('nostatus', 130, availability: avail(status: null)),
         station('nofeed', 140, missingFromFeed: true),
         station('ok', 900),
       ]);
       expect(ids(r), ['ok']);
+    });
+
+    test(
+      'AC-18.4 without a status field, is_installed and is_renting decide',
+      () {
+        final r = select([
+          station('nostatus', 100, availability: avail(status: null)),
+          station(
+            'nostatus-closed',
+            110,
+            availability: avail(status: null, isRenting: false),
+          ),
+        ]);
+        expect(ids(r), ['nostatus']);
+      },
+    );
+
+    test('AC-06.5 a station silent for more than 60 min is skipped', () {
+      DateTime ago(Duration d) => now.subtract(d);
+      final r = select([
+        station(
+          'silent',
+          100,
+          availability: avail(lastReported: ago(const Duration(minutes: 61))),
+        ),
+        station(
+          'exactly60',
+          200,
+          availability: avail(lastReported: ago(const Duration(minutes: 60))),
+        ),
+        station(
+          'virtual',
+          300,
+          isVirtual: true,
+          availability: avail(lastReported: ago(const Duration(days: 3))),
+        ),
+        station('unknown', 400, availability: avail()),
+      ]);
+      expect(ids(r), ['exactly60', 'virtual', 'unknown']);
     });
 
     test('AC-06.4 a station with 0 bikes is selected like any other', () {
@@ -166,6 +211,7 @@ void main() {
         ],
         origin: origin,
         size: WidgetSize.expanded,
+        now: now,
       );
       expect(ids(r), ['near']);
       expect(r.single.distanceMeters, closeTo(111.2, 0.1));
@@ -230,6 +276,57 @@ void main() {
         );
       },
     );
+
+    test(
+      'AC-11.7 a shown station silent for more than 60 min is Unavailable',
+      () {
+        final virtual = snapshotFromSelection(
+          select([station('v', 100, isVirtual: true)]),
+          fetchedAt: t0,
+        );
+        final old = t1.subtract(const Duration(minutes: 61));
+        final s = updateAvailability(
+          initial(),
+          statuses: {
+            'a': avail(lastReported: old),
+            'b': avail(lastReported: t1.subtract(const Duration(minutes: 60))),
+            'c': avail(),
+          },
+          fetchedAt: t1,
+        );
+        expect(
+          [for (final x in s.stations) x.isUnavailable],
+          [true, false, false],
+        );
+        expect(s.stations.first.availability!.bikes, 5, reason: 'data kept');
+
+        final v = updateAvailability(
+          virtual,
+          statuses: {'v': avail(lastReported: old)},
+          fetchedAt: t1,
+        );
+        expect(v.stations.single.isUnavailable, isFalse, reason: 'exempt');
+      },
+    );
+
+    test('AC-12.4 the data time is the older of download and feed time', () {
+      final feed = t1.subtract(const Duration(minutes: 20));
+      final s = updateAvailability(
+        initial(),
+        statuses: const {},
+        fetchedAt: t1,
+        feedUpdatedAt: feed,
+      );
+      expect(s.dataTime, feed);
+      final future = updateAvailability(
+        initial(),
+        statuses: const {},
+        fetchedAt: t1,
+        feedUpdatedAt: t1.add(const Duration(minutes: 5)),
+      );
+      expect(future.dataTime, t1, reason: 'device clock behind: ignored');
+      expect(initial().dataTime, t0, reason: 'no feed time');
+    });
 
     test('snapshot station list cannot be modified', () {
       expect(() => initial().stations.clear(), throwsUnsupportedError);

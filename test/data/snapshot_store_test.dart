@@ -95,14 +95,80 @@ void main() {
     expect(back.infos.single.name, '1 - Sol');
   });
 
-  test('feed URLs round trip', () async {
+  test('feed URLs round trip with their discovery time (D-044)', () async {
+    final at = DateTime.utc(2026, 11, 30, 12);
     await store.writeFeeds(
       GbfsFeeds(
         stationInformation: Uri.parse('https://x.test/i'),
         stationStatus: Uri.parse('https://x.test/s'),
       ),
+      discoveredAt: at,
     );
-    expect((await store.readFeeds())!.stationStatus.path, '/s');
+    final stored = (await store.readFeeds())!;
+    expect(stored.feeds.stationStatus.path, '/s');
+    expect(stored.discoveredAt, at);
+    await store.deleteFeeds();
+    expect(await store.readFeeds(), isNull);
+  });
+
+  test('feed URLs stored before D-044 read as discovered long ago', () async {
+    await kv.write(
+      'bicimad.feeds',
+      '{"station_information": "https://x.test/i", '
+          '"station_status": "https://x.test/s"}',
+    );
+    final stored = (await store.readFeeds())!;
+    expect(
+      stored.discoveredAt,
+      DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
+    );
+  });
+
+  test('new fields round trip; data stored without them still reads', () async {
+    final snap = Snapshot(
+      fetchedAt: DateTime.utc(2026, 11, 30, 12),
+      feedUpdatedAt: DateTime.utc(2026, 11, 30, 11, 58),
+      stations: [
+        ShownStation(
+          id: 'v',
+          name: 'Virtual',
+          location: const GeoPoint(40.42, -3.69),
+          distanceMeters: 120,
+          isVirtual: true,
+          silent: true,
+          availability: Availability(
+            bikes: 1,
+            docks: null,
+            isInstalled: true,
+            isRenting: true,
+            status: 'IN_SERVICE',
+            lastReported: DateTime.utc(2026, 11, 30, 10),
+          ),
+        ),
+      ],
+    );
+    await store.writeWidget(7, WidgetData(snapshot: snap));
+    final read = (await store.readWidget(7)).snapshot!;
+    expect(read.feedUpdatedAt, snap.feedUpdatedAt);
+    final s = read.stations.single;
+    expect(s.isVirtual, isTrue);
+    expect(s.silent, isTrue);
+    expect(s.availability!.docks, isNull);
+    expect(s.availability!.lastReported, DateTime.utc(2026, 11, 30, 10));
+
+    // A widget stored by the previous version (no new fields).
+    await kv.write(
+      'bicimad.widget.8',
+      '{"last_failure": null, "snapshot": {"fetched_at": "2026-11-26T10:00:00.000Z", '
+          '"stations": [{"id": "1", "name": "A", "location": {"lat": 40.4, "lon": -3.7}, '
+          '"distance_m": 100, "availability": {"bikes": 2, "docks": 3, '
+          '"is_installed": true, "is_renting": true, "status": "IN_SERVICE"}}]}}',
+    );
+    final old = (await store.readWidget(8)).snapshot!;
+    expect(old.feedUpdatedAt, isNull);
+    expect(old.dataTime, old.fetchedAt);
+    expect(old.stations.single.silent, isFalse);
+    expect(old.stations.single.availability!.docks, 3);
   });
 
   test('keys are namespaced by network (NFR-EXT-01)', () async {

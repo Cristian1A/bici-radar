@@ -10,7 +10,6 @@ import 'dart:io' show TlsException;
 
 import 'package:http/http.dart' as http;
 
-import '../domain/station.dart';
 import '../domain/widget_state.dart';
 import 'gbfs_parser.dart';
 import 'network_config.dart';
@@ -18,10 +17,15 @@ import 'network_config.dart';
 /// A feed request failed. [failure] is the notice to show (FR-ERR-01,
 /// FR-ERR-02).
 class FeedException implements Exception {
-  const FeedException(this.failure, this.reason);
+  const FeedException(this.failure, this.reason, {this.feedMoved = false});
 
   final RefreshFailure failure;
   final String reason;
+
+  /// The feed URL may have moved: HTTP 404 or a body that is not the
+  /// expected GBFS document. The discovery document is read again (FR-DAT-07,
+  /// D-044). Server errors, timeouts and lost connections never set it.
+  final bool feedMoved;
 
   @override
   String toString() => 'FeedException(${failure.name}): $reason';
@@ -51,7 +55,7 @@ class GbfsClient {
       _parse(await _get(feeds.stationInformation), parseStationInformation);
 
   /// Downloads `station_status`.
-  Future<Map<String, Availability>> fetchStationStatus(GbfsFeeds feeds) async =>
+  Future<StationStatusFeed> fetchStationStatus(GbfsFeeds feeds) async =>
       _parse(await _get(feeds.stationStatus), parseStationStatus);
 
   Future<String> _get(Uri url) async {
@@ -92,6 +96,7 @@ class GbfsClient {
       throw FeedException(
         RefreshFailure.serviceUnavailable,
         'HTTP ${response.statusCode}',
+        feedMoved: response.statusCode == 404,
       );
     }
     return utf8.decode(response.bodyBytes, allowMalformed: true);
@@ -121,9 +126,17 @@ class GbfsClient {
     try {
       return parse(jsonDecode(body));
     } on FormatException catch (e) {
-      throw FeedException(RefreshFailure.serviceUnavailable, e.message);
+      throw FeedException(
+        RefreshFailure.serviceUnavailable,
+        e.message,
+        feedMoved: true,
+      );
     } on GbfsFormatException catch (e) {
-      throw FeedException(RefreshFailure.serviceUnavailable, e.message);
+      throw FeedException(
+        RefreshFailure.serviceUnavailable,
+        e.message,
+        feedMoved: true,
+      );
     }
   }
 }

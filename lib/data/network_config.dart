@@ -59,8 +59,11 @@ class NetworkConfig {
 final bicimad = NetworkConfig(
   id: 'bicimad',
   name: 'BiciMAD',
+  // Discovery URL published by EMT Madrid (MobilityLabs) in its open-data
+  // catalogue, under CC BY-NC 2.0 (D-044, D-049). The datos.madrid.es entry
+  // redirects here twice and costs 3-10 s (TF-007).
   discoveryUrl: Uri.parse(
-    'https://datos.madrid.es/egob/catalogo/900021-0-bicimad-GBFS.json',
+    'https://madrid.publicbikesystem.net/customer/gbfs/v2/gbfs.json',
   ),
   // Station coordinates on 2026-11-26 (679 stations): lat 40.333–40.516,
   // lon -3.816 to -3.549, plus about 1 km of margin.

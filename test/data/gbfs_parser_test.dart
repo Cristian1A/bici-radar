@@ -67,7 +67,7 @@ void main() {
     final infos = parseStationInformation(
       fixtureJson('station_information.json'),
     );
-    final statuses = parseStationStatus(fixtureJson('station_status.json'));
+    final statuses = _statuses(fixtureJson('station_status.json'));
 
     test('parses every station of the real snapshot', () {
       expect(infos, hasLength(77));
@@ -131,7 +131,7 @@ void main() {
           ],
         },
       };
-      final parsed = parseStationStatus(status);
+      final parsed = _statuses(status);
       expect(parsed.keys, ['1']);
       expect(parsed['1']!.isInstalled, isTrue);
       expect(parsed['1']!.isRenting, isFalse);
@@ -139,7 +139,7 @@ void main() {
 
     test('rejects a feed without a station list', () {
       expect(
-        () => parseStationStatus({'data': <String, Object?>{}}),
+        () => _statuses({'data': <String, Object?>{}}),
         throwsA(isA<GbfsFormatException>()),
       );
       expect(
@@ -165,7 +165,7 @@ void main() {
     test('a document that is not an object is a format error', () {
       for (final doc in <Object?>[null, 'text', 3, <Object?>[]]) {
         expect(
-          () => parseStationStatus(doc),
+          () => _statuses(doc),
           throwsA(isA<GbfsFormatException>()),
           reason: '$doc',
         );
@@ -194,7 +194,7 @@ void main() {
         },
       ]) {
         expect(
-          () => parseStationStatus(doc),
+          () => _statuses(doc),
           throwsA(isA<GbfsFormatException>()),
           reason: '$doc',
         );
@@ -202,7 +202,7 @@ void main() {
     });
 
     test('Q-025 negative counts are malformed and skipped', () {
-      final parsed = parseStationStatus(
+      final parsed = _statuses(
         statusDoc([
           status('1', bikes: -1),
           status('2', docks: -3),
@@ -213,7 +213,7 @@ void main() {
     });
 
     test('Q-025 non-integer counts and unknown booleans are skipped', () {
-      final parsed = parseStationStatus(
+      final parsed = _statuses(
         statusDoc([
           {...status('1'), 'num_bikes_available': 2.5},
           {...status('2'), 'num_docks_available': '3'},
@@ -226,7 +226,7 @@ void main() {
     });
 
     test('Q-026 a repeated station_id keeps the first entry', () {
-      final parsed = parseStationStatus(
+      final parsed = _statuses(
         statusDoc([status('1', bikes: 7), status('1', bikes: 0)]),
       );
       expect(parsed['1']!.bikes, 7);
@@ -242,24 +242,67 @@ void main() {
       expect([for (final i in infos) i.name], ['First']);
     });
 
-    test('a missing status field means not in service (D-010, Q-028)', () {
-      final parsed = parseStationStatus(
+    test('D-047 without the status field, the GBFS flags decide', () {
+      final parsed = _statuses(
         statusDoc([
           {...status('1')}..remove('status'),
+          {...status('2'), 'is_renting': false}..remove('status'),
+          {...status('3'), 'status': 'NOT_IN_SERVICE'},
         ]),
       );
       expect(parsed['1']!.status, isNull);
-      expect(parsed['1']!.inService, isFalse);
+      expect(parsed['1']!.inService, isTrue);
+      expect(parsed['2']!.inService, isFalse);
+      expect(parsed['3']!.inService, isFalse, reason: 'status still applies');
+    });
+
+    test('D-047 num_docks_available may be absent, not of another type', () {
+      final parsed = _statuses(
+        statusDoc([
+          {...status('1')}..remove('num_docks_available'),
+          {...status('2'), 'num_docks_available': '3'},
+        ]),
+      );
+      expect(parsed.keys, ['1']);
+      expect(parsed['1']!.docks, isNull);
+    });
+
+    test('D-045 reads the document last_updated', () {
+      final feed = parseStationStatus({
+        'last_updated': 1796055644,
+        'data': {
+          'stations': [status('1')],
+        },
+      });
+      expect(feed.lastUpdated, DateTime.utc(2026, 11, 30, 16, 20, 44));
+      expect(parseStationStatus(statusDoc([])).lastUpdated, isNull);
+      expect(
+        parseStationStatus({'last_updated': 'x', ...statusDoc([])}).lastUpdated,
+        isNull,
+      );
+    });
+
+    test('D-046 last_reported: seconds → UTC time; 0 or missing → unknown', () {
+      final parsed = _statuses(
+        statusDoc([
+          {...status('1'), 'last_reported': 1796051329},
+          {...status('2'), 'last_reported': 0},
+          status('3'),
+        ]),
+      );
+      expect(parsed['1']!.lastReported, DateTime.utc(2026, 11, 30, 15, 8, 49));
+      expect(parsed['2']!.lastReported, isNull);
+      expect(parsed['3']!.lastReported, isNull);
     });
 
     test('Q-026 a feed whose entries are all malformed parses as empty', () {
       // Provisional: an all-invalid feed is not a format error, so it reads
       // as "No stations nearby". See Q-026 (d).
-      expect(parseStationStatus(statusDoc(['x', 1, null])), isEmpty);
+      expect(_statuses(statusDoc(['x', 1, null])), isEmpty);
     });
 
     test('extra and unknown fields are ignored', () {
-      final parsed = parseStationStatus(
+      final parsed = _statuses(
         statusDoc([
           {
             ...status('1'),
@@ -279,7 +322,7 @@ void main() {
       late Map<String, Availability> statuses;
       late List<StationInfo> infos;
       setUp(() {
-        statuses = parseStationStatus(anomaly('station_status.json'));
+        statuses = _statuses(anomaly('station_status.json'));
         infos = parseStationInformation(anomaly('station_information.json'));
       });
 
@@ -293,7 +336,7 @@ void main() {
       });
 
       test(
-        'Q-028 overflow bikes are not counted: the station shows 0 bikes',
+        'AC-06.6 overflow bikes are not counted: the station shows 0 bikes',
         () {
           // 1975 has num_bikes_available 0 and num_bikes_overflow 1.
           expect(statuses['1975']!.bikes, 0);
@@ -301,11 +344,31 @@ void main() {
         },
       );
 
-      test('Q-027 a virtual station with last_reported 0 is in service', () {
-        // 2477 is_virtual_station, last_reported 0: today nothing uses
-        // last_reported, so it is shown like any other station.
-        expect(statuses['2477']!.inService, isTrue);
-        expect(statuses['2477']!.bikes, 0);
+      test(
+        'D-046 the virtual station is flagged; last_reported 0 is unknown',
+        () {
+          expect(statuses['2477']!.lastReported, isNull);
+          expect(statuses['2477']!.inService, isTrue);
+          expect(infos.firstWhere((i) => i.id == '2477').isVirtual, isTrue);
+          expect(infos.firstWhere((i) => i.id == '1406').isVirtual, isFalse);
+        },
+      );
+
+      test('D-046 a station silent for more than 60 min is not selectable', () {
+        final stations = {
+          for (final s in joinStations(infos, statuses)) s.id: s,
+        };
+        // 1975 last reported at 2026-11-30 15:08:49 UTC.
+        final at60 = DateTime.utc(2026, 11, 30, 16, 8, 49);
+        expect(stations['1975']!.isSelectableAt(at60), isTrue);
+        expect(
+          stations['1975']!.isSelectableAt(
+            at60.add(const Duration(seconds: 1)),
+          ),
+          isFalse,
+        );
+        // The virtual station is exempt, whatever the time.
+        expect(stations['2477']!.isSelectableAt(DateTime.utc(2030)), isTrue);
       });
     });
   });
@@ -320,3 +383,6 @@ void main() {
     expect(back.stationStatus, feeds.stationStatus);
   });
 }
+
+Map<String, Availability> _statuses(Object? json) =>
+    parseStationStatus(json).stations;

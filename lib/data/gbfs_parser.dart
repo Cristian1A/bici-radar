@@ -43,11 +43,29 @@ class StationInfo {
     required this.id,
     required this.name,
     required this.location,
+    this.isVirtual = false,
   });
 
   final String id;
   final String name;
   final GeoPoint location;
+
+  /// `is_virtual_station` (D-046).
+  final bool isVirtual;
+}
+
+/// `station_status`: availability by `station_id` and the document's
+/// `last_updated` (D-045).
+class StationStatusFeed {
+  StationStatusFeed({
+    required Map<String, Availability> stations,
+    this.lastUpdated,
+  }) : stations = Map.unmodifiable(stations);
+
+  final Map<String, Availability> stations;
+
+  /// Null when the document has no usable `last_updated`.
+  final DateTime? lastUpdated;
 }
 
 /// Reads the feed URLs for [language] from a GBFS 2.x discovery document.
@@ -81,10 +99,11 @@ List<StationInfo> parseStationInformation(Object? json) {
   ];
 }
 
-/// Reads `station_status` as availability by `station_id`. Entries without
-/// a usable id or counts, or with negative counts, are skipped (Q-025). A
-/// repeated `station_id` keeps its first entry (Q-026).
-Map<String, Availability> parseStationStatus(Object? json) {
+/// Reads `station_status`: availability by `station_id` and the document's
+/// `last_updated`. Entries without a usable id or counts, or with negative
+/// counts, are skipped (Q-025). A repeated `station_id` keeps its first entry
+/// (Q-026).
+StationStatusFeed parseStationStatus(Object? json) {
   final result = <String, Availability>{};
   for (final s in _stations(json, 'station_status')) {
     if (s['station_id'] case final String id) {
@@ -93,7 +112,10 @@ Map<String, Availability> parseStationStatus(Object? json) {
       }
     }
   }
-  return result;
+  return StationStatusFeed(
+    stations: result,
+    lastUpdated: _epoch(_map(json, 'station_status')['last_updated']),
+  );
 }
 
 /// Joins static data and availability by `station_id` (FR-DAT-02). A station
@@ -108,6 +130,7 @@ List<Station> joinStations(
       name: i.name,
       location: i.location,
       availability: statuses[i.id],
+      isVirtual: i.isVirtual,
     ),
 ];
 
@@ -124,6 +147,7 @@ StationInfo? _infoFrom(Map<String, Object?> s) {
     id: id,
     name: name,
     location: GeoPoint(lat.toDouble(), lon.toDouble()),
+    isVirtual: s['is_virtual_station'] == true,
   );
 }
 
@@ -132,11 +156,13 @@ Availability? _availabilityFrom(Map<String, Object?> s) {
   final docks = s['num_docks_available'];
   final installed = _bool(s['is_installed']);
   final renting = _bool(s['is_renting']);
-  if (bikes is! int || docks is! int || installed == null || renting == null) {
+  // `num_docks_available` may be absent (GBFS allows it for virtual
+  // stations, D-047), but not of another type.
+  if (bikes is! int || docks is! int? || installed == null || renting == null) {
     return null;
   }
   // GBFS 2.3: counts are non-negative integers.
-  if (bikes < 0 || docks < 0) return null;
+  if (bikes < 0 || (docks != null && docks < 0)) return null;
   final status = s['status'];
   return Availability(
     bikes: bikes,
@@ -144,8 +170,15 @@ Availability? _availabilityFrom(Map<String, Object?> s) {
     isInstalled: installed,
     isRenting: renting,
     status: status is String ? status : null,
+    lastReported: _epoch(s['last_reported']),
   );
 }
+
+/// POSIX seconds → UTC time. 0, negative or non-integer values read as
+/// unknown (BiciMAD's virtual station reports 0, TF-007).
+DateTime? _epoch(Object? v) => v is int && v > 0
+    ? DateTime.fromMillisecondsSinceEpoch(v * 1000, isUtc: true)
+    : null;
 
 /// GBFS 2.x uses JSON booleans; 1.x used 0/1. Accept both.
 bool? _bool(Object? v) => switch (v) {

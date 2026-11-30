@@ -155,4 +155,15 @@ void main() {
       expect(resolve(), isA<ErrorWithoutDataState>());
     });
   });
+
+  test('AC-12.4 S5 uses the feed time when it is older (D-045)', () {
+    // Downloaded just now, but the feed itself is 20 min old.
+    final snap = Snapshot(
+      fetchedAt: t0,
+      feedUpdatedAt: t0.subtract(const Duration(minutes: 20)),
+      stations: snapshot().stations,
+    );
+    expect(stationsState(resolve(snap: snap)).stale, isTrue);
+    expect(stationsState(resolve(snap: snapshot())).stale, isFalse);
+  });
 }

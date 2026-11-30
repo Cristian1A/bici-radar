@@ -88,7 +88,8 @@ final class AgeHours extends DataAge {
   String toString() => 'AgeHours($hours)';
 }
 
-/// Relative age of data fetched at [fetchedAt], seen at [now].
+/// Relative age of data fetched at [fetchedAt], seen at [now]. Pass
+/// `Snapshot.dataTime`, not the download time (D-045).
 ///
 /// Whole units, rounded down. A [fetchedAt] in the future (device clock
 /// changed) counts as "Now".

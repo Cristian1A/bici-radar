@@ -67,6 +67,7 @@ class SmokeReport {
   final List<RequestRecord> endpoints = [];
   final Map<String, Object?> conditional = {};
   final Map<String, Map<String, Object?>> flows = {};
+  final List<OverflowCandidate> overflow = [];
 
   Map<String, Object?> toJson() => {
     'checked_at': DateTime.now().toUtc().toIso8601String(),
@@ -74,6 +75,7 @@ class SmokeReport {
     'endpoints': [for (final e in endpoints) e.toJson()],
     'conditional_requests': conditional,
     'flows': flows,
+    'overflow_candidates': [for (final o in overflow) o.toJson()],
   };
 
   void printTo(IOSink out) {
@@ -91,6 +93,14 @@ class SmokeReport {
     }
     out.writeln('\nConditional requests on station_status');
     conditional.forEach((k, v) => out.writeln('  $k → $v'));
+    if (overflow.isNotEmpty) {
+      out.writeln(
+        '\nStations to check on site: 0 bikes but overflow bikes (D-048)',
+      );
+      for (final o in overflow) {
+        out.writeln('  $o');
+      }
+    }
     out.writeln('\nChecks');
     for (final f in findings) {
       out.writeln('  $f');
@@ -201,6 +211,7 @@ Future<void> _endpoints(
     }
   }
   f.addAll(checkConsistency(info, status));
+  report.overflow.addAll(overflowCandidates(info, status));
 
   if (urls['station_status'] case final url?) {
     for (final (label, headers) in [

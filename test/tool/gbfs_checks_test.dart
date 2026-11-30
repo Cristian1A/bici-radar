@@ -73,7 +73,7 @@ void main() {
       expect(has(info, Level.ok, 'reads all 77 stations'), isTrue);
     });
 
-    test('the real anomalies are reported (Q-027, Q-028)', () {
+    test('the real anomalies are reported (D-046, D-048)', () {
       final f = checkStationStatus(anomaly('station_status.json'), now: now);
       expect(levels(f), isNot(contains(Level.fail)));
       expect(has(f, Level.warn, '1 with last_reported = 0'), isTrue);

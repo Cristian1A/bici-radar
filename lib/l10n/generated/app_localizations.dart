@@ -213,6 +213,17 @@ abstract class AppLocalizations {
     String distance,
   );
 
+  /// Screen-reader description of a station row whose feed gives no free-dock count, e.g. a virtual station (NFR-ACC-02, D-047).
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {bikes} {bikesLabel}, {distance}. Opens the walking route.'**
+  String stationRowNoDocksDescription(
+    String name,
+    int bikes,
+    String bikesLabel,
+    String distance,
+  );
+
   /// Screen-reader description of an unavailable station row (NFR-ACC-02).
   ///
   /// In en, this message translates to:

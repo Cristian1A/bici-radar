@@ -42,12 +42,21 @@ String stationRowDescription(AppLocalizations l, ShownStation s) {
   if (s.isUnavailable || a == null) {
     return l.stationRowUnavailableDescription(name, distance);
   }
+  final docks = a.docks;
+  if (docks == null) {
+    return l.stationRowNoDocksDescription(
+      name,
+      a.bikes,
+      l.bikes(a.bikes),
+      distance,
+    );
+  }
   return l.stationRowDescription(
     name,
     a.bikes,
     l.bikes(a.bikes),
-    a.docks,
-    l.freeDocks(a.docks),
+    docks,
+    l.freeDocks(docks),
     distance,
   );
 }

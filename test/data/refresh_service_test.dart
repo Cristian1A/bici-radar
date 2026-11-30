@@ -353,7 +353,8 @@ void main() {
       'FR-ERR-04 a slower failed manual refresh keeps newer automatic data',
       () async {
         await manual();
-        final gate = feed.hold('discovery');
+        // Stored feed URLs: the manual refresh starts with station_status.
+        final gate = feed.hold('station_status');
         final failing = manual(now: t2);
         await gate.arrived;
 
@@ -394,9 +395,198 @@ void main() {
     expect(d.snapshot!.stations.every((x) => x.distanceMeters == 10), isTrue);
   });
 
-  test('GbfsFeeds are stored for automatic refreshes', () async {
+  test('GbfsFeeds are stored with their discovery time', () async {
     await manual();
-    expect(await store.readFeeds(), isA<GbfsFeeds>());
+    final stored = (await store.readFeeds())!;
+    expect(stored.feeds, isA<GbfsFeeds>());
+    expect(stored.discoveredAt, t0);
+  });
+
+  // Q-029 → D-044: stored feed URLs are reused; discovery only when needed.
+  group('feed URLs (FR-DAT-06 to FR-DAT-08)', () {
+    test('AC-10.6 a manual refresh reuses the stored URLs', () async {
+      await manual();
+      feed.requests.clear();
+      await manual(now: t0.add(const Duration(hours: 1)));
+      expect(feed.feedsRequested, ['station_status']);
+    });
+
+    test(
+      'a manual refresh reads discovery again after more than 24 h',
+      () async {
+        await manual();
+        feed.requests.clear();
+        await manual(now: t0.add(const Duration(hours: 24)));
+        expect(feed.feedsRequested, ['station_status']);
+        await manual(now: t0.add(const Duration(hours: 24, seconds: 1)));
+        expect(feed.feedsRequested, [
+          'station_status',
+          'discovery',
+          'station_status',
+          'station_information',
+        ]);
+      },
+    );
+
+    test('automatic refreshes never read discovery for age', () async {
+      await manual();
+      feed.requests.clear();
+      await service.automaticRefresh(
+        widgetIds: [1],
+        now: t0.add(const Duration(days: 3)),
+      );
+      expect(feed.feedsRequested, ['station_status']);
+    });
+
+    test('AC-15.4 a 404 reads discovery again and retries the feed', () async {
+      await manual();
+      feed
+        ..requests.clear()
+        ..next['station_status'] = [http.Response('gone', 404)]
+        ..discoveryBody = fixtureText('gbfs.json')
+            .replaceAll('/v2/en/station_status', '/v3/en/station_status');
+      final d = await manual(now: t0.add(const Duration(minutes: 5)));
+      expect(d.lastFailure, isNull);
+      expect(feed.feedsRequested, [
+        'station_status',
+        'discovery',
+        'station_status',
+      ]);
+      expect(feed.requests.last.path, contains('/v3/'));
+      expect(
+        (await store.readFeeds())!.feeds.stationStatus.path,
+        contains('/v3/'),
+        reason: 'the new URLs are stored',
+      );
+    });
+
+    test('an invalid document also reads discovery again', () async {
+      await manual();
+      feed
+        ..requests.clear()
+        ..next['station_status'] = [http.Response('<html>', 200)];
+      final d = (await service.automaticRefresh(
+        widgetIds: [1],
+        now: t0.add(const Duration(minutes: 15)),
+      ))[1]!;
+      expect(d.lastFailure, isNull);
+      expect(feed.feedsRequested, [
+        'station_status',
+        'discovery',
+        'station_status',
+      ]);
+    });
+
+    test('discovery is read again at most once per refresh', () async {
+      await manual();
+      feed
+        ..requests.clear()
+        ..next['station_status'] = [
+          http.Response('gone', 404),
+          http.Response('gone', 404),
+        ];
+      final d = await manual(now: t0.add(const Duration(minutes: 5)));
+      expect(d.lastFailure, RefreshFailure.serviceUnavailable);
+      expect(feed.feedsRequested, [
+        'station_status',
+        'discovery',
+        'station_status',
+      ]);
+    });
+
+    test('AC-15.5 server errors, timeouts and no connection never trigger '
+        'discovery', () async {
+      await manual();
+      for (final answer in [
+        () async => http.Response('down', 503),
+        () async => throw http.ClientException('offline'),
+      ]) {
+        feed
+          ..requests.clear()
+          ..next['station_status'] = [];
+        feed.failWith = (_) => answer();
+        final d = await manual(now: t0.add(const Duration(minutes: 5)));
+        expect(d.lastFailure, isNotNull);
+        expect(feed.feedsRequested, ['station_status']);
+      }
+      feed
+        ..failWith = null
+        ..requests.clear();
+      final slow = RefreshService(
+        client: feed.client(timeout: const Duration(milliseconds: 20)),
+        store: store,
+      );
+      feed.hold('station_status');
+      final d = await slow.manualRefresh(
+        widgetId: 1,
+        origin: sol,
+        size: WidgetSize.expanded,
+        now: t0.add(const Duration(minutes: 6)),
+      );
+      expect(d.lastFailure, RefreshFailure.serviceUnavailable);
+      expect(feed.feedsRequested, ['station_status']);
+    });
+
+    test('a failed discovery keeps the previous URLs', () async {
+      await manual();
+      final before = (await store.readFeeds())!;
+      feed
+        ..requests.clear()
+        ..next['discovery'] = [http.Response('down', 503)];
+      // More than 24 h: discovery is due, fails, the old URLs are used.
+      final d = await manual(now: t0.add(const Duration(hours: 25)));
+      expect(d.lastFailure, isNull);
+      expect(feed.feedsRequested.take(2), ['discovery', 'station_status']);
+      final after = (await store.readFeeds())!;
+      expect(after.feeds.stationStatus, before.feeds.stationStatus);
+      expect(after.discoveredAt, t0, reason: 'still due next time');
+    });
+
+    test('without stored URLs a failed discovery fails the refresh', () async {
+      feed.next['discovery'] = [http.Response('down', 503)];
+      final d = await manual();
+      expect(d.lastFailure, RefreshFailure.serviceUnavailable);
+      expect(feed.feedsRequested, ['discovery']);
+    });
+
+    test('automatic refresh after losing the URLs reads discovery', () async {
+      await manual();
+      await store.deleteFeeds();
+      feed.requests.clear();
+      await service.automaticRefresh(
+        widgetIds: [1],
+        now: t0.add(const Duration(minutes: 15)),
+      );
+      expect(feed.feedsRequested, ['discovery', 'station_status']);
+    });
+  });
+
+  // Q-027 → D-045, D-046.
+  group('data freshness', () {
+    // The fixture was taken at 2026-11-26 12:41:51 UTC.
+    final taken = DateTime.utc(2026, 11, 26, 12, 41, 51);
+
+    test('AC-12.4 the snapshot keeps the feed last_updated', () async {
+      final d = await manual(now: taken.add(const Duration(minutes: 2)));
+      expect(d.snapshot!.feedUpdatedAt, taken);
+      expect(d.snapshot!.dataTime, taken);
+    });
+
+    test(
+      'AC-06.5 stations silent for more than 60 min are not selected',
+      () async {
+        final statuses = parseStationStatus(fixtureJson('station_status.json'))
+            .stations;
+        final at = taken.add(const Duration(minutes: 30));
+        final silent = {
+          for (final e in statuses.entries)
+            if (e.value.isSilentAt(at)) e.key,
+        };
+        expect(silent, isNotEmpty, reason: 'the fixture has silent stations');
+        final d = await manual(now: at);
+        expect(ids(d).toSet().intersection(silent), isEmpty);
+      },
+    );
   });
 }
 

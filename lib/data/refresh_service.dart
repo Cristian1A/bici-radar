@@ -17,6 +17,10 @@ import 'snapshot_store.dart';
 /// `station_information` is downloaded again after this long (D-033).
 const Duration stationInfoMaxAge = Duration(hours: 24);
 
+/// A manual refresh reads the discovery document again after this long
+/// (FR-DAT-07, D-044).
+const Duration discoveryMaxAge = Duration(hours: 24);
+
 /// Whether `station_information` must be downloaded again (FR-DAT-03): no
 /// cache, a cache older than 24 h, or a `station_id` in `station_status` that
 /// the cache does not know.
@@ -62,22 +66,28 @@ class RefreshService {
     required DateTime now,
   }) async {
     try {
-      // The discovery document is small: reading it on every manual refresh
-      // picks up moved feeds. Automatic refreshes reuse the stored URLs.
-      final feeds = await _client.fetchFeeds();
-      await _store.writeFeeds(feeds);
-      final statuses = await _client.fetchStationStatus(feeds);
-      final infos = await _stationInfo(feeds, statuses.keys, now);
+      // Stored feed URLs are reused; discovery is read only when they are
+      // missing, older than 24 h or a feed has moved (FR-DAT-06/07, D-044).
+      final feeds = await _FeedUrls.resolve(this, now, maxAge: discoveryMaxAge);
+      final status = await feeds.fetch(_client.fetchStationStatus);
+      final infos = await _stationInfo(feeds, status.stations.keys, now);
       final selection = selectNearest(
-        stations: joinStations(infos, statuses),
+        stations: joinStations(infos, status.stations),
         origin: origin,
         size: size,
+        now: now,
         distance: _distance,
         radiusMeters: _radiusMeters,
       );
       return await _save(
         widgetId,
-        WidgetData(snapshot: snapshotFromSelection(selection, fetchedAt: now)),
+        WidgetData(
+          snapshot: snapshotFromSelection(
+            selection,
+            fetchedAt: now,
+            feedUpdatedAt: status.lastUpdated,
+          ),
+        ),
       );
     } on FeedException catch (e) {
       return _recordFailure(widgetId, e.failure);
@@ -116,15 +126,14 @@ class RefreshService {
     ];
     if (toUpdate.isEmpty) return current;
 
-    Map<String, Availability>? statuses;
+    StationStatusFeed? status;
     RefreshFailure? failure;
     (Error, StackTrace)? error;
     try {
       // Feeds are stored by the first manual refresh. Discovery is only read
-      // here if that store was lost.
-      final feeds = await _store.readFeeds() ?? await _client.fetchFeeds();
-      await _store.writeFeeds(feeds);
-      statuses = await _client.fetchStationStatus(feeds);
+      // here if that store was lost or the feed has moved (FR-DAT-07).
+      final feeds = await _FeedUrls.resolve(this, now);
+      status = await feeds.fetch(_client.fetchStationStatus);
     } on FeedException catch (e) {
       failure = e.failure;
     } on Exception {
@@ -139,13 +148,14 @@ class RefreshService {
       current[id] = await _saveIfUnchanged(
         id,
         read,
-        statuses == null
+        status == null
             ? WidgetData(snapshot: read, lastFailure: failure)
             : WidgetData(
                 snapshot: updateAvailability(
                   read,
-                  statuses: statuses,
+                  statuses: status.stations,
                   fetchedAt: now,
+                  feedUpdatedAt: status.lastUpdated,
                 ),
               ),
       );
@@ -160,7 +170,7 @@ class RefreshService {
       _recordFailure(widgetId, RefreshFailure.locationUnavailable);
 
   Future<List<StationInfo>> _stationInfo(
-    GbfsFeeds feeds,
+    _FeedUrls feeds,
     Iterable<String> statusIds,
     DateTime now,
   ) async {
@@ -172,7 +182,7 @@ class RefreshService {
     )) {
       return cache!.infos;
     }
-    final infos = await _client.fetchStationInformation(feeds);
+    final infos = await feeds.fetch(_client.fetchStationInformation);
     await _store.writeStationInfo(
       StationInfoCache(fetchedAt: now, infos: infos),
     );
@@ -217,4 +227,64 @@ bool _sameSnapshot(Snapshot? a, Snapshot b) {
     if (a.stations[i].id != b.stations[i].id) return false;
   }
   return true;
+}
+
+/// The feed URLs used by one refresh (FR-DAT-06 to FR-DAT-08, D-044).
+///
+/// Stored URLs are reused. Discovery is read when there are none, when they
+/// are older than `maxAge` (manual refresh only), or once per refresh when a
+/// feed answers as if it had moved ([FeedException.feedMoved]: HTTP 404 or an
+/// invalid document); the feed is then retried with the new URLs. Server
+/// errors, timeouts and lost connections never trigger discovery. If reading
+/// discovery fails while older URLs exist, they are kept.
+class _FeedUrls {
+  _FeedUrls._(this._service, this._now, this._feeds, {required bool fresh})
+    : _rediscovered = fresh;
+
+  final RefreshService _service;
+  final DateTime _now;
+  GbfsFeeds _feeds;
+  bool _rediscovered;
+
+  static Future<_FeedUrls> resolve(
+    RefreshService service,
+    DateTime now, {
+    Duration? maxAge,
+  }) async {
+    final stored = await service._store.readFeeds();
+    final expired =
+        stored != null &&
+        maxAge != null &&
+        now.difference(stored.discoveredAt) > maxAge;
+    if (stored != null && !expired) {
+      return _FeedUrls._(service, now, stored.feeds, fresh: false);
+    }
+    try {
+      final feeds = await _discover(service, now);
+      return _FeedUrls._(service, now, feeds, fresh: true);
+    } on FeedException {
+      if (stored == null) rethrow;
+      return _FeedUrls._(service, now, stored.feeds, fresh: false);
+    }
+  }
+
+  static Future<GbfsFeeds> _discover(
+    RefreshService service,
+    DateTime now,
+  ) async {
+    final feeds = await service._client.fetchFeeds();
+    await service._store.writeFeeds(feeds, discoveredAt: now);
+    return feeds;
+  }
+
+  Future<T> fetch<T>(Future<T> Function(GbfsFeeds feeds) download) async {
+    try {
+      return await download(_feeds);
+    } on FeedException catch (e) {
+      if (!e.feedMoved || _rediscovered) rethrow;
+      _rediscovered = true;
+      _feeds = await _discover(_service, _now);
+      return download(_feeds);
+    }
+  }
 }

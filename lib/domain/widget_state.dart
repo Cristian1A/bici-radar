@@ -10,8 +10,8 @@ import 'station.dart';
 /// Data older than this is stale (D-013, FR-DSP-07).
 const Duration staleAfter = Duration(minutes: 15);
 
-/// True when the snapshot is more than 15 min old. Exactly 15 min is not
-/// stale yet.
+/// True when the data is more than 15 min old. Exactly 15 min is not stale
+/// yet. Pass [Snapshot.dataTime] as [fetchedAt] (D-045).
 bool isStale({required DateTime fetchedAt, required DateTime now}) =>
     now.difference(fetchedAt) > staleAfter;
 
@@ -120,7 +120,7 @@ WidgetState resolveWidgetState({
   }
   return StationsState(
     snapshot: snapshot,
-    stale: isStale(fetchedAt: snapshot.fetchedAt, now: now),
+    stale: isStale(fetchedAt: snapshot.dataTime, now: now),
     notice: lastFailure,
   );
 }

@@ -22,6 +22,13 @@ class FakeFeed {
 
   final Map<String, FeedGate> _gates = {};
 
+  /// Scripted answers by feed name (`discovery`, `station_status`…): each
+  /// request to that feed takes the next one; then the fixtures answer.
+  final Map<String, List<http.Response>> next = {};
+
+  /// Overrides the discovery body (e.g. feeds moved to other URLs).
+  String? discoveryBody;
+
   /// Holds the next request for [feed] (`discovery`, `station_status`…)
   /// until [FeedGate.release], to interleave concurrent refreshes in tests.
   /// [failWith] is checked after the release, so a held request can still
@@ -35,9 +42,12 @@ class FakeFeed {
       await gate._open.future;
     }
     if (failWith case final f?) return f(request);
+    if (next[_feedName(request.url)] case final queue? when queue.isNotEmpty) {
+      return queue.removeAt(0);
+    }
     final path = request.url.path;
     if (request.url == bicimad.discoveryUrl) {
-      return _json(fixtureText('gbfs.json'));
+      return _json(discoveryBody ?? fixtureText('gbfs.json'));
     }
     if (path.endsWith('/station_information')) {
       return _json(fixtureText('station_information.json'));

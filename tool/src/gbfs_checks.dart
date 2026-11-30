@@ -7,6 +7,7 @@
 library;
 
 import 'package:bici_radar/data/gbfs_parser.dart';
+import 'package:bici_radar/domain/station.dart' show silentAfter;
 
 enum Level { ok, info, warn, fail }
 
@@ -30,8 +31,9 @@ class Finding {
 /// A feed older than this is reported as a warning (diagnostic only).
 const Duration feedAgeWarning = Duration(minutes: 5);
 
-/// A station whose `last_reported` is older than this is counted as silent.
-const Duration silentStationAfter = Duration(hours: 1);
+/// A station whose `last_reported` is older than this is silent: the app
+/// does not select it (D-046).
+const Duration silentStationAfter = silentAfter;
 
 /// Feeds the app needs from discovery (FR-DAT-01).
 const requiredFeeds = ['station_information', 'station_status'];
@@ -204,7 +206,7 @@ List<Finding> checkStationStatus(Object? json, {required DateTime now}) {
         Level.warn,
         feed,
         '$overflowHidden in service with 0 bikes but num_bikes_overflow > 0 '
-        '(Q-028)',
+        '(not counted, D-048)',
       ),
     );
   }
@@ -212,7 +214,11 @@ List<Finding> checkStationStatus(Object? json, {required DateTime now}) {
   final reportedZero = rows.where((r) => r['last_reported'] == 0).length;
   if (reportedZero > 0) {
     out.add(
-      Finding(Level.warn, feed, '$reportedZero with last_reported = 0 (Q-027)'),
+      Finding(
+        Level.warn,
+        feed,
+        '$reportedZero with last_reported = 0 (exempt, D-046)',
+      ),
     );
   }
   final silent = inService.where((r) {
@@ -224,7 +230,7 @@ List<Finding> checkStationStatus(Object? json, {required DateTime now}) {
       silent > 0 ? Level.warn : Level.ok,
       feed,
       '$silent in service with last_reported older than '
-      '${silentStationAfter.inMinutes} min (Q-027)',
+      '${silentStationAfter.inMinutes} min (not selected, D-046)',
     ),
   );
 
@@ -239,7 +245,11 @@ List<Finding> checkStationStatus(Object? json, {required DateTime now}) {
     out.add(Finding(Level.warn, feed, '$negative with negative counts'));
   }
   out.add(
-    _parserCompat(feed, rows.length, () => parseStationStatus(json).length),
+    _parserCompat(
+      feed,
+      rows.length,
+      () => parseStationStatus(json).stations.length,
+    ),
   );
   return out;
 }
@@ -284,6 +294,59 @@ List<Finding> checkConsistency(Object? information, Object? status) {
   return out;
 }
 
+/// In-service stations with 0 bikes but overflow bikes, to check on site
+/// whether those bikes can be rented (D-048).
+class OverflowCandidate {
+  const OverflowCandidate({
+    required this.id,
+    required this.name,
+    required this.lat,
+    required this.lon,
+    required this.overflow,
+  });
+
+  final String id;
+  final String name;
+  final num lat;
+  final num lon;
+  final int overflow;
+
+  Map<String, Object?> toJson() => {
+    'station_id': id,
+    'name': name,
+    'lat': lat,
+    'lon': lon,
+    'num_bikes_overflow': overflow,
+  };
+
+  @override
+  String toString() => '$id  $name  ($lat, $lon)  overflow $overflow';
+}
+
+List<OverflowCandidate> overflowCandidates(
+  Object? information,
+  Object? status,
+) {
+  final info = {
+    for (final r in _rows(information) ?? const <Map<String, Object?>>[])
+      '${r['station_id']}': r,
+  };
+  return [
+    for (final r in _rows(status) ?? const <Map<String, Object?>>[])
+      if (_inService(r) &&
+          r['num_bikes_available'] == 0 &&
+          _int(r['num_bikes_overflow']) > 0)
+        if (info['${r['station_id']}'] case final i?)
+          OverflowCandidate(
+            id: '${r['station_id']}',
+            name: '${i['name']}',
+            lat: i['lat'] is num ? i['lat']! as num : 0,
+            lon: i['lon'] is num ? i['lon']! as num : 0,
+            overflow: _int(r['num_bikes_overflow']),
+          ),
+  ];
+}
+
 // --- helpers ----------------------------------------------------------------
 
 Map<String, Object?>? _obj(Object? v) => v is Map<String, Object?> ? v : null;
@@ -297,10 +360,11 @@ List<Map<String, Object?>>? _rows(Object? json) {
 
 int _int(Object? v) => v is int ? v : 0;
 
+/// Same rule as the app (D-047): `status` only counts when present.
 bool _inService(Map<String, Object?> r) =>
     r['is_installed'] == true &&
     r['is_renting'] == true &&
-    r['status'] == 'IN_SERVICE';
+    (r['status'] == null || r['status'] == 'IN_SERVICE');
 
 DateTime _epoch(int seconds) =>
     DateTime.fromMillisecondsSinceEpoch(seconds * 1000, isUtc: true);
