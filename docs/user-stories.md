@@ -25,8 +25,9 @@
 - **Acceptance criteria:**
   - **AC-01.1** — Given I open the app for the first time, when it loads, then I see a welcome, instructions to add the widget, the location permission status, the data-source credits and a link to the privacy policy.
   - **AC-01.2** — Given I have not granted precise location, when I open the app, then the permission status says it is missing and offers an action to grant it.
+  - **AC-01.3** — Given the app screen, when I read the credits, then they say "Data: EMT Madrid (BiciMAD) · CC BY-NC 2.0 · modified" (in my language) and link to the licence.
 - **Dependencies:** —
-- **Requirements:** FR-APP-01, NFR-LEG-01
+- **Requirements:** FR-APP-01, NFR-LEG-01, NFR-LEG-03
 
 ### US-02 · Choose size and style when adding the widget
 - **Epic:** EP-01 · **Priority:** Must · **Value:** High
@@ -80,8 +81,10 @@
   - **AC-06.2** — Given the station shown, when I look at it, then I see the name without the numeric prefix, available bikes as the primary figure, free docks and the distance rounded to 10 m.
   - **AC-06.3** — Given the nearest station is out of service, when the widget loads, then it shows the next in-service station within 1 km.
   - **AC-06.4** — Given the nearest in-service station has 0 bikes, when the widget loads, then it is shown anyway (in red).
+  - **AC-06.5** — Given the nearest in-service station has not reported for more than 60 min and is not virtual, when the widget loads, then the next selectable station within 1 km is shown instead.
+  - **AC-06.6** — Given a station with 0 docked bikes and overflow bikes, when it is shown, then it shows 0 bikes.
 - **Dependencies:** US-03
-- **Requirements:** FR-DAT-01, FR-DAT-02, FR-SEL-01, FR-SEL-02, FR-SEL-03, FR-SEL-04, FR-SEL-05, FR-SEL-07, FR-DSP-01, FR-DSP-02, FR-DSP-03, FR-DSP-04
+- **Requirements:** FR-DAT-01, FR-DAT-02, FR-DAT-10, FR-SEL-01, FR-SEL-02, FR-SEL-03, FR-SEL-04, FR-SEL-05, FR-SEL-07, FR-SEL-10, FR-DSP-01, FR-DSP-02, FR-DSP-03, FR-DSP-04
 
 ### US-07 · See the three nearest stations in the expanded widget
 - **Epic:** EP-02 · **Priority:** Must · **Value:** High
@@ -124,8 +127,9 @@
   - **AC-10.3** — Given GPS does not respond within 10 s and the last known location is 5 min old or less, when I refresh, then that location is used.
   - **AC-10.4** — Given GPS does not respond within 10 s and there is no recent known location, when I refresh, then the current set is kept and "Couldn't get your location" appears.
   - **AC-10.5** — Given 4G and GPS available, when I tap "Refresh", then the widget updates in ≤ 5 s at p90 (excluding the GPS wait).
+  - **AC-10.6** — Given feed URLs stored less than 24 h ago, when I tap "Refresh", then the discovery document is not downloaded.
 - **Dependencies:** US-06, Q-003
-- **Requirements:** FR-INT-01, FR-DSP-09, FR-DSP-10, FR-LOC-01, FR-LOC-04, FR-LOC-05, FR-LOC-06, FR-SEL-09, FR-APP-02, NFR-PERF-01
+- **Requirements:** FR-INT-01, FR-DSP-09, FR-DSP-10, FR-LOC-01, FR-LOC-04, FR-LOC-05, FR-LOC-06, FR-SEL-09, FR-APP-02, FR-DAT-06, NFR-PERF-01
 
 ### US-11 · Automatic availability refresh
 - **Epic:** EP-03 · **Priority:** Must · **Value:** High
@@ -137,6 +141,7 @@
   - **AC-11.4** — Given I reboot the device with widgets placed, when it starts, then the widget shows the last snapshot and the automatic refresh is still scheduled.
   - **AC-11.5** — Given an automatic refresh, when it runs, then it downloads only `station_status`.
   - **AC-11.6** — Given a station in the shown set goes out of service, when an automatic refresh runs, then its row shows "Unavailable".
+  - **AC-11.7** — Given a non-virtual station in the shown set has not reported for more than 60 min, when an automatic refresh runs, then its row shows "Unavailable".
 - **Dependencies:** US-06
 - **Requirements:** FR-REF-01, FR-REF-02, FR-REF-03, FR-REF-04, FR-DAT-03, FR-DAT-04, FR-DAT-05, FR-DSP-14, NFR-BAT-01, NFR-BAT-02, NFR-DATA-01, NFR-REL-01, NFR-REL-02
 
@@ -147,8 +152,9 @@
   - **AC-12.1** — Given a snapshot from 7 min ago, when I look at the widget, then it says "7 min ago".
   - **AC-12.2** — Given a snapshot older than 15 min, when I look at the widget, then the stale-data signal is visible.
   - **AC-12.3** — Given any widget state, when I look at it, then there is no "LIVE" label or real-time indication.
+  - **AC-12.4** — Given data downloaded now from a feed whose `last_updated` is 20 min old, when I look at the widget, then the age and the stale signal follow the feed time.
 - **Dependencies:** US-06
-- **Requirements:** FR-DSP-06, FR-DSP-07, FR-DSP-08
+- **Requirements:** FR-DSP-06, FR-DSP-07, FR-DSP-08, FR-DAT-09
 
 ---
 
@@ -183,8 +189,10 @@
   - **AC-15.1** — Given previous data and no connectivity, when a refresh fails, then the data is kept with its original time and "No connection" appears.
   - **AC-15.2** — Given previous data and a feed that errors, takes longer than 15 s or returns invalid data, when a refresh fails, then the data is kept and "Service unavailable" appears.
   - **AC-15.3** — Given no previous data, when a refresh fails, then an error state with "Refresh" is shown.
+  - **AC-15.4** — Given a feed URL that answers HTTP 404 or an invalid document, when a refresh runs, then the discovery document is read again once and the feed is retried with the new URL.
+  - **AC-15.5** — Given a feed that answers a server error, times out or has no connection, when a refresh runs, then the discovery document is not read again and the notice is shown.
 - **Dependencies:** US-10, US-11
-- **Requirements:** FR-ERR-01, FR-ERR-02, FR-ERR-03, FR-ERR-04
+- **Requirements:** FR-ERR-01, FR-ERR-02, FR-ERR-03, FR-ERR-04, FR-DAT-07, FR-DAT-08
 
 ### US-16 · Use the widget in my language
 - **Epic:** EP-05 · **Priority:** Must · **Value:** Medium
@@ -217,6 +225,7 @@
   - **AC-18.1** — Given a test configuration that replaces BiciMAD with BiciNRivas's GBFS feed, when the app runs with a location in Rivas, then it shows Rivas stations without changing selection or display logic.
   - **AC-18.2** — Given the APK's code, when it is reviewed, then it contains no third-party credentials or API keys (except Firebase's public configuration).
   - **AC-18.3** — Given the distance module, when it is replaced by an alternative implementation in tests, then selection works without other changes.
+  - **AC-18.4** — Given a GBFS network whose `station_status` has no `status` field, when the widget loads, then stations with `is_installed` and `is_renting` true are shown.
 - **Dependencies:** —
 - **Requirements:** NFR-EXT-01, NFR-EXT-02, NFR-SEC-01
 

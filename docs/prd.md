@@ -73,7 +73,7 @@ Accepted limitation: without usage analytics, how much the widget is used cannot
 | ID | Assumption | Validation |
 |---|---|---|
 | A-1 | BiciMAD's GBFS feed stays public, stable and unauthenticated. | Verified 2026-11-25 (TF-001); needs monitoring |
-| A-2 | The feed's licence allows reuse with attribution in a published app. | Pending (Q-002) |
+| A-2 | The feed's licence allows reuse with attribution in a published app. | Verified 2026-11-30: CC BY-NC 2.0, non-commercial use only (D-049, TF-003) |
 | A-3 | A foreground location can be requested from a widget tap with Flutter, `home_widget` and Geolocator. | Prototype (Q-003) |
 | A-4 | A ~15 min WorkManager refresh is acceptable for battery and data (~12 KB per cycle with gzip, TF-007). | Measure on device (TF-004, TF-007) |
 | A-5 | Common launchers render fixed 2×2 and 4×2 widgets correctly. | Device testing (D-023) |

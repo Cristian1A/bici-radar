@@ -24,9 +24,10 @@ Each finding is marked **Verified** (checked directly, with date) or **Assumptio
 - According to third-party sources (official docs not reviewed), you must register with MobilityLabs and log in with `X-ClientId` + `passKey` to obtain an `accessToken`.
 - **Conclusion:** without a backend, this API forces credentials into the APK. GBFS (TF-001) avoids the problem.
 
-## TF-003 · Licence and terms of use of the GBFS feed — Assumption
+## TF-003 · Licence and terms of use of the GBFS feed — Verified (2026-11-30)
 
 - According to secondary sources (OSM wiki, talk-es mailing list, a 2016 reply from the City Council), the portal's licence requires **citing the source** and **not altering the update date** of the data. The GBFS dataset's licence on datos.gob.es points to an opaque datos.madrid.es node that could not be resolved. **Pending:** confirm the official text or ask the Directorate-General for Transparency (dgtransparenciayc@madrid.es). Meanwhile the app credits read "Data: Madrid City Council — BiciMAD, open data".
+- **Verified 2026-11-30:** EMT Madrid (MobilityLabs) publishes the dataset "GBFS (General Bikeshare Feed Specification) de bicimad" on `datos.emtmadrid.es`. Its resource points to `https://madrid.publicbikesystem.net/customer/gbfs/v2/gbfs.json` with the licence "Creative Commons Non-Commercial (Any)", linked to CC BY-NC 2.0, and its metadata PDF (EMT, Dirección de Tecnología e Innovación) says "Licencia de Uso: Creative Commons Non-Commercial". CC BY-NC 2.0 requires credit, a link to the licence and noting changes, and forbids use "primarily intended for commercial advantage or monetary compensation". Applied in D-049.
 
 ## TF-004 · Android widget refresh limits — Assumption (general knowledge, to verify on device)
 
