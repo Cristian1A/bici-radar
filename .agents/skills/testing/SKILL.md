@@ -26,6 +26,13 @@ description: Write and run tests for BiciRadar (Dart domain logic, GBFS parsing,
   | Flutter app screens (P1 setup, P2 home) | Golden tests (`matchesGoldenFile`) | `test/` | Yes |
   | End-to-end: permission dialogs, widget taps, Maps and operator intents | Patrol | `integration_test/` | Emulator only |
   Selenium and Playwright are **not** used: they drive browsers and cannot reach a home-screen widget or system dialogs.
+- **Data layer, three kinds of test** (details in `docs/gbfs-integration.md`):
+  | Kind | Where | Network |
+  |---|---|---|
+  | Unit: parser, field types, malformed documents, real anomalies | `test/data/gbfs_parser_test.dart`, `test/fixtures/gbfs/` | None |
+  | Integration: `GbfsClient` + `RefreshService` with `FakeFeed` (`MockClient`): call order, cache, persistence, errors, concurrent refreshes (`FakeFeed.hold`) | `test/data/` | None |
+  | Live smoke: `dart run tool/gbfs_smoke.dart` | `tool/`; its checks are tested offline in `test/tool/` | Internet, on demand only |
+  Never call the live feed from `flutter test` and never make CI depend on BiciMAD.
 - **Agent tools:** `unittest` (standard library), in `tests/tools/test_<tool>.py`; filesystem tests use a temporary directory and never write into the repo.
 
 ## Example (domain)
@@ -72,6 +79,7 @@ flutter test test/domain             # domain only
 flutter test --coverage
 python3 -m unittest discover -s tests/tools   # agent tools
 python3 .agents/tools/traceability.py --check # docs coverage
+dart run tool/gbfs_smoke.dart                 # live BiciMAD check, on demand (to save it: | tee f; not > f)
 ```
 
 ## Checklist

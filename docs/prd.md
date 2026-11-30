@@ -75,7 +75,7 @@ Accepted limitation: without usage analytics, how much the widget is used cannot
 | A-1 | BiciMAD's GBFS feed stays public, stable and unauthenticated. | Verified 2026-11-25 (TF-001); needs monitoring |
 | A-2 | The feed's licence allows reuse with attribution in a published app. | Pending (Q-002) |
 | A-3 | A foreground location can be requested from a widget tap with Flutter, `home_widget` and Geolocator. | Prototype (Q-003) |
-| A-4 | A ~15 min WorkManager refresh is acceptable for battery and data (~290 KB per cycle). | Measure on device (TF-001, TF-004) |
+| A-4 | A ~15 min WorkManager refresh is acceptable for battery and data (~12 KB per cycle with gzip, TF-007). | Measure on device (TF-004, TF-007) |
 | A-5 | Common launchers render fixed 2×2 and 4×2 widgets correctly. | Device testing (D-023) |
 
 ## 9. Constraints
@@ -94,4 +94,4 @@ Accepted limitation: without usage analytics, how much the widget is used cannot
 | R-1 | The GBFS feed changes or shuts down. | The source is configurable (D-018); CityBikes as fallback (TF-005). |
 | R-2 | Manufacturers with aggressive battery management (Xiaomi, Samsung…) delay or cancel automatic refresh. | Stale-data indicator (D-013) and manual refresh always available. |
 | R-3 | Three styles multiply design and testing work (Q-011). | Design Turquoise Motion first; the other styles reuse its structure. |
-| R-4 | Data usage of automatic refresh (~28 MB/day if continuous). | Cache `station_information` for 24 h (D-033); no scheduled work without widgets. |
+| R-4 | Data usage of automatic refresh (~1.1 MB/day if continuous with gzip, TF-007; ~28 MB/day uncompressed). | Cache `station_information` for 24 h (D-033); no scheduled work without widgets. |

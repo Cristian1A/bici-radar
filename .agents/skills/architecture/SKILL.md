@@ -23,7 +23,7 @@ lib/
 ├── data/                     # Pure Dart + package:http. No Flutter, no plugins.
 │   ├── network_config.dart   # Network registry: name, GBFS URL, area, operator app (NFR-EXT-01)
 │   ├── gbfs_parser.dart      # GBFS 2.3 JSON → domain types, join by station_id (FR-DAT-01/02)
-│   ├── gbfs_client.dart      # HTTPS GETs, 15 s timeout, failure → notice (FR-ERR-01/02)
+│   ├── gbfs_client.dart      # HTTPS GETs (also after redirects), 15 s timeout + abort, failure → notice (FR-ERR-01/02)
 │   ├── snapshot_store.dart   # KeyValueStore interface + JSON for snapshots, info cache, feeds
 │   └── refresh_service.dart  # Manual/automatic refresh, 24 h info cache (FR-DAT-03/04/05, FR-REF-02)
 ├── platform/
@@ -35,6 +35,7 @@ lib/
     ├── app_en.arb, app_es.arb# Source strings; `flutter gen-l10n` writes generated/ (committed)
     ├── language.dart         # Spanish if the system is Spanish, else English; lookup without BuildContext
     └── widget_text.dart      # Domain values (age, notice, state, row) → localized text
+tool/                         # Dev tools run on demand (not shipped): gbfs_smoke.dart + src/
 android/app/src/main/
 ├── res/layout/               # RemoteViews layouts: compact 2×2, expanded 4×2, per style
 └── kotlin/…/                 # AppWidgetProviders + configuration Activity (FR-CFG-*)

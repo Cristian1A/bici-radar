@@ -15,7 +15,7 @@ Each finding is marked **Verified** (checked directly, with date) or **Assumptio
 - **Data at test time:** 679 stations (664 `IN_SERVICE`, 15 `NOT_IN_SERVICE`), 106 with 0 bikes available. Fleet is 100 % electric (`EFIT`, 9,431 bikes).
 - **Useful `station_status` fields:** `station_id`, `num_bikes_available`, `num_bikes_disabled`, `num_docks_available`, `is_installed`, `is_renting`, `is_returning`, `status`, `last_reported` (epoch seconds).
 - **Useful `station_information` fields:** `station_id`, `name` (format `"2 - Metro Callao"`), `short_name`, `lat`, `lon`, `address`, `capacity`.
-- **Data usage:** downloading `station_status` every 15 min for 24 h is about 28 MB/day. `station_information` rarely changes and should be cached (D-033).
+- **Data usage:** downloading `station_status` every 15 min for 24 h is about 28 MB/day *uncompressed*. `station_information` rarely changes and should be cached (D-033). **Corrected by TF-007:** the feeds are served gzip-compressed (~12 KB per `station_status`), so the real figure is about 1.1 MB/day.
 - **Fixtures:** `python3 .agents/tools/gbfs_snapshot.py` saves trimmed snapshots for tests.
 
 ## TF-002 · EMT MobilityLabs API — Partly verified (2026-11-25)
@@ -58,3 +58,16 @@ Each finding is marked **Verified** (checked directly, with date) or **Assumptio
 **Conclusion:** as of today, **no walking-route API is free, key-less and allowed in a published app**. Every viable option puts a shared key in the APK, with a small global quota, doubtful terms and abuse risk — the same problem that ruled out the EMT API (D-008).
 
 Sources: openrouteservice.org/plans, openrouteservice.org/restrictions, graphhopper.com/pricing, developers.google.com/maps/billing-and-pricing/pricing, github.com/Project-OSRM/osrm-backend/wiki/API-Usage-Policy, wiki.openstreetmap.org/wiki/FOSSGIS/Server/Policy, docs.mapbox.com/accounts/guides/signup.
+
+## TF-007 · Live GBFS validation — Verified (2026-11-30)
+
+Checked with `curl` and `dart run tool/gbfs_smoke.dart` (details and figures in [gbfs-integration.md](gbfs-integration.md)).
+
+- **Redirects:** the discovery URL in IF-01 answers `302` twice (`datos.madrid.es` → `datos.madrid.es/dataset/…/download/…` → `madrid.publicbikesystem.net/customer/gbfs/v2/gbfs.json`), all over HTTPS. Through the redirects it took 2.8–9.8 s (4 samples); the final URL directly takes 0.15 s.
+- **Compression and caching:** every feed is served with `Content-Encoding: gzip` and `Cache-Control: public, s-maxage=15, max-age=15`. `station_status` is ~12 KB on the wire (~285 KB decoded) and `station_information` ~95 KB (~550 KB). There is **no `ETag` and no `Last-Modified`**. `If-Modified-Since` is ignored (200). A plain `If-None-Match` is ignored, but one probe with two `If-None-Match` values (`"x"` and `*`) returned **HTTP 400**.
+- **Envelope:** all documents are GBFS `2.3` with `last_updated` and `ttl`. `ttl` varies between 0 and 15 s across requests. `last_updated` differed by a few seconds between feeds.
+- **Ids:** `station_information` and `station_status` list the same 679 `station_id`s (strings), with no duplicates. All GBFS 2.3 required fields are present with the expected types.
+- **Status:** 665 `IN_SERVICE` (with `is_installed`, `is_renting` and `is_returning` all true) and 14 `NOT_IN_SERVICE` (`is_renting` and `is_returning` false). `status` is a PBSC extension, not part of GBFS.
+- **Anomalies:** station `2477` is a virtual station (`is_virtual_station: true`) with `last_reported: 0`. Seven in-service stations had `num_bikes_available: 0` but `num_bikes_overflow > 0` (e.g. `1975`), and `1975` had not reported for over 1 h. Real copies are in `test/fixtures/gbfs/anomalies/`.
+- **`system_information`:** has no `license_url`, `license_id`, `attribution_organization_name` or `attribution_url`, and no `operator` (Q-002 stays open).
+- **`dart:io`** sends `Accept-Encoding: gzip` and `User-Agent: Dart/<version> (dart:io)` by default, and decompresses transparently.

@@ -18,7 +18,8 @@ Requirements live in `docs/`: start with `docs/README.md`.
 | `.agents/tools/` | Helper scripts for agents (Python, standard library only) |
 | `tests/tools/` | Tests for the agent tools |
 | `env/` | Local Python virtual environment for the tools — **do not modify or read** |
-| `lib/`, `test/` | Flutter app: only `lib/domain/` so far (see `.agents/skills/architecture/SKILL.md`) |
+| `lib/`, `test/` | Flutter app: `domain/`, `data/`, `l10n/` and part of `platform/` so far (see `.agents/skills/architecture/SKILL.md`) |
+| `tool/` | Dart developer tools run on demand, e.g. `gbfs_smoke.dart` (live GBFS smoke test); their logic is tested in `test/tool/` |
 | `android/` | Android project (application id `io.github.cristian1a.biciradar`); native widget not created yet |
 
 ## Environment
@@ -28,9 +29,12 @@ Requirements live in `docs/`: start with `docs/README.md`.
 python3 .agents/tools/traceability.py --check
 python3 -m unittest discover -s tests/tools
 
-# Flutter app (once created)
+# Flutter app
 flutter pub get
 dart format --set-exit-if-changed . && flutter analyze && flutter test
+
+# Live check of the BiciMAD feeds (needs Internet; never in CI)
+dart run tool/gbfs_smoke.dart
 ```
 
 ## Rules
