@@ -25,7 +25,7 @@ lib/
 │   ├── gbfs_parser.dart      # GBFS 2.3 JSON → domain types, join by station_id (FR-DAT-01/02)
 │   ├── gbfs_client.dart      # HTTPS GETs (also after redirects), 15 s timeout + abort, failure → notice (FR-ERR-01/02)
 │   ├── snapshot_store.dart   # KeyValueStore interface + JSON for snapshots, info cache, feeds
-│   └── refresh_service.dart  # Manual/automatic refresh, 24 h info cache (FR-DAT-03/04/05, FR-REF-02)
+│   └── refresh_service.dart  # Manual/automatic refresh, stored feed URLs + rediscovery, 24 h info cache (FR-DAT-03..08, FR-REF-02)
 ├── platform/
 │   ├── key_value_store.dart  # Plugin-backed KeyValueStore for data/snapshot_store.dart
 │   ├── location.dart         # Geolocator wrapper: precise, 10 s timeout, last-known ≤ 5 min (FR-LOC-*)
