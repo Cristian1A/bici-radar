@@ -79,7 +79,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get dataCredits =>
-      'Datos: Ayuntamiento de Madrid — BiciMAD, datos abiertos';
+      'Datos: EMT Madrid (BiciMAD) · CC BY-NC 2.0 · modificados';
 
   @override
   String stationRowDescription(

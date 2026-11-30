@@ -10,4 +10,4 @@ Four real BiciMAD stations copied verbatim from the live GBFS 2.3 feeds on
 | `1428` | `NOT_IN_SERVICE`, `is_renting: false`, `last_reported` days old |
 | `1406` | A normal station, as a control |
 
-Data: Madrid City Council — BiciMAD, open data (terms pending, Q-002).
+Data: EMT Madrid (BiciMAD), CC BY-NC 2.0 — see [../README.md](../README.md).

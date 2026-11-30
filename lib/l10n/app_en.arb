@@ -61,8 +61,8 @@
   "errorNoData": "Couldn't load stations",
   "@errorNoData": {"description": "Error state when there was never any data, shown with Refresh (FR-ERR-03). Provisional copy (Q-021)."},
 
-  "dataCredits": "Data: Madrid City Council — BiciMAD, open data",
-  "@dataCredits": {"description": "Data source attribution (NFR-LEG-01, TF-003)."},
+  "dataCredits": "Data: EMT Madrid (BiciMAD) · CC BY-NC 2.0 · modified",
+  "@dataCredits": {"description": "Data source attribution required by the licence (NFR-LEG-01, D-049). The app links it to the licence."},
 
   "stationRowDescription": "{name}, {bikes} {bikesLabel}, {docks} {docksLabel}, {distance}. Opens the walking route.",
   "@stationRowDescription": {

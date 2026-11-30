@@ -15,7 +15,7 @@ void main() {
     await tester.pumpWidget(const BiciRadarApp(locale: Locale('es', 'ES')));
     await tester.pumpAndSettle();
     expect(
-      find.text('Datos: Ayuntamiento de Madrid — BiciMAD, datos abiertos'),
+      find.text('Datos: EMT Madrid (BiciMAD) · CC BY-NC 2.0 · modificados'),
       findsOneWidget,
     );
   });
@@ -26,7 +26,7 @@ void main() {
     await tester.pumpWidget(const BiciRadarApp());
     await tester.pumpAndSettle();
     expect(
-      find.text('Data: Madrid City Council — BiciMAD, open data'),
+      find.text('Data: EMT Madrid (BiciMAD) · CC BY-NC 2.0 · modified'),
       findsOneWidget,
     );
   });

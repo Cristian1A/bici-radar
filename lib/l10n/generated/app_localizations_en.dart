@@ -78,7 +78,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorNoData => 'Couldn\'t load stations';
 
   @override
-  String get dataCredits => 'Data: Madrid City Council — BiciMAD, open data';
+  String get dataCredits =>
+      'Data: EMT Madrid (BiciMAD) · CC BY-NC 2.0 · modified';
 
   @override
   String stationRowDescription(

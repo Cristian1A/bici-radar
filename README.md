@@ -47,9 +47,9 @@ python3 .agents/tools/traceability.py --check    # requirements coverage
 
 ## Data
 
-Station data: Madrid City Council — BiciMAD, open data ([datos.madrid.es](https://datos.madrid.es)). BiciRadar is an independent project, not affiliated with EMT Madrid or BiciMAD.
+Station data: [EMT Madrid (BiciMAD) GBFS feed](https://datos.emtmadrid.es/dataset/gbfs-general-bikeshare-feed-specification-de-bicimad), licensed under [CC BY-NC 2.0](https://creativecommons.org/licenses/by-nc/2.0/). BiciRadar modifies it (station names without their number, distances). BiciRadar is an independent, non-commercial project, not affiliated with EMT Madrid or BiciMAD.
 
-The feed snapshots in `test/fixtures/` are Madrid open data under the City Council's terms, not under this repository's licence.
+The feed snapshots in `test/fixtures/gbfs/` are that data, under CC BY-NC 2.0 (see [test/fixtures/gbfs/README.md](test/fixtures/gbfs/README.md)), not under this repository's MIT licence.
 
 ## Licence
 

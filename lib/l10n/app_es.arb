@@ -16,7 +16,7 @@
   "enablePreciseLocation": "Activa la ubicación precisa",
   "stationUnavailable": "No disponible",
   "errorNoData": "No se pudieron cargar las estaciones",
-  "dataCredits": "Datos: Ayuntamiento de Madrid — BiciMAD, datos abiertos",
+  "dataCredits": "Datos: EMT Madrid (BiciMAD) · CC BY-NC 2.0 · modificados",
   "stationRowDescription": "{name}, {bikes} {bikesLabel}, {docks} {docksLabel}, {distance}. Abre la ruta a pie.",
   "stationRowNoDocksDescription": "{name}, {bikes} {bikesLabel}, {distance}. Abre la ruta a pie.",
   "stationRowUnavailableDescription": "{name}, no disponible, {distance}. Abre la ruta a pie.",

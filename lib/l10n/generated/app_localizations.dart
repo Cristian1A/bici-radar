@@ -194,10 +194,10 @@ abstract class AppLocalizations {
   /// **'Couldn\'t load stations'**
   String get errorNoData;
 
-  /// Data source attribution (NFR-LEG-01, TF-003).
+  /// Data source attribution required by the licence (NFR-LEG-01, D-049). The app links it to the licence.
   ///
   /// In en, this message translates to:
-  /// **'Data: Madrid City Council — BiciMAD, open data'**
+  /// **'Data: EMT Madrid (BiciMAD) · CC BY-NC 2.0 · modified'**
   String get dataCredits;
 
   /// Screen-reader description of a station row (NFR-ACC-02).
